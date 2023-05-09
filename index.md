@@ -1,0 +1,84 @@
+---
+title: "John Gardner"
+---
+
+<img align="right" height="200" style="border-radius: 50%; padding: 20px" src="imgs/me.jpeg">
+
+# John Gardner
+
+I'm a DPhil student in the Department of Inorganic Chemistry at the University of Oxford.
+My research is funded by an [EPA Cephalosporin Scholarship](https://www.linacre.ox.ac.uk/scholarships/epa-cephalosporin-scholarship) and supervised by [Prof. Volker Deringer](https://www.chem.ox.ac.uk/people/volker-deringer).
+
+I am broadly interested in _(modern)_ Machine Learning and its application to materials science.
+My recent research interests include the investigation of synthetic data labels as a general pretraining task for atomistic deep learning, and the development of more rigorous testing frameworks for the validation of machine-learned interatomic potentials.
+Previously, I have also worked on interpretability methodology for computer vision models, and on the computational simulation of photo-dynamics in organic semiconductors.
+
+Before starting my PhD, I ranked 4th in my year at the University of Oxford, where I studied for an MChem in Chemistry. During the summer of my 3rd year, I worked as an intern at [TPP](https://tpp-uk.com), developing NLP-based ML models to perform accelerated disease diagnosis.
+After my undergrad, I then worked for 2 years as part of an [ML research group](https://ocadogroup.com/technology/research-lab/) in industry, where my time was predominantly spent working with CV models for autonomous navigation and Monte-Carlo tree search for warehouse optimization. Simultaneously, I also completed an MSc in Computer Science and Data Analytics at the University of York, achieving a Distinction.
+
+<div style="text-align: center">
+
+<a href="https://github.com/jla-gardner">
+    <img height="40px" style="margin: 0 5px" src="imgs/github-mark.svg">
+</a>
+<a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en">
+    <img height="40px" style="margin: 0 5px" src="imgs/google-scholar.png">
+</a>
+<a href="https://twitter.com/jla_gardner">
+    <img height="40px" style="margin: 0 5px" src="imgs/twitter.png">
+</a>
+<a href="https://www.linkedin.com/in/jla-gardner/">
+    <img height="40px" style="margin: 0 5px" src="imgs/linkedin.png">
+</a>
+<a href="https://orcid.org/0009-0006-7377-7146">
+    <img height="40px" style="margin: 0 5px" src="imgs/orcid.png">
+</a>
+
+</div>
+
+## 📖 Publications
+
+<img align="right" width="400" style="padding: 0 20px" src="imgs/synth-data-paper.svg">
+
+### **Synthetic data enable experiments in atomistic machine learning**
+
+_<u>John L.A. Gardner</u>, Zoé Faure Beaulieu and Volker L. Deringer_
+
+🔖[Paper]() --- 📝[Pre-print]() --- 🤖[Code]()
+
+Machine-learning models are increasingly used to predict properties of atoms in chemical systems. There have been major advances in developing descriptors and regression frameworks for this task, typically starting from (relatively) small sets of quantum-mechanical reference data. Larger datasets of this kind are becoming available, but remain expensive to generate. Here we demonstrate the use of a large dataset that we have “synthetically” labelled with per-atom energies from an existing ML potential model. The cheapness of this process, compared to the quantum-mechanical ground truth, allows us to generate millions of datapoints, in turn enabling rapid experimentation with atomistic ML models from the small- to the large-data regime. This approach allows us here to compare regression frameworks in depth, and to explore visualisation based on learned representations. We also show that learning synthetic data labels can be a useful pre-training task for subsequent fine-tuning on small datasets. In the future, we expect that our open-sourced dataset, and similar ones, will be useful in rapidly exploring deep-learning models in the limit of abundant chemical data.
+
+### **How to validate machine-learned interatomic potentials**
+
+_Joe. D. Morrow, <u>John L.A. Gardner</u> and Volker L. Deringer_
+
+🔖[Paper](https://doi.org/10.1063/5.0139611) --- 📝[Pre-print](https://arxiv.org/abs/2211.12484) --- 🤖[Code]()
+
+Machine learning (ML) approaches enable large-scale atomistic simulations with near-quantum-mechanical accuracy. With the growing availability of these methods there arises a need for careful validation, particularly for physically agnostic models - that is, for potentials which extract the nature of atomic interactions from reference data. Here, we review the basic principles behind ML potentials and their validation for atomic-scale materials modeling. We discuss best practice in defining error metrics based on numerical performance as well as physically guided validation. We give specific recommendations that we hope will be useful for the wider community, including those researchers who intend to use ML potentials for materials "off the shelf".
+
+### **Using spectroscopy to probe relaxation, decoherence, and localization of photoexcited states in π-conjugated polymers**
+
+_William Barford, <u>John L.A. Gardner</u>, and Jonathan R. Mannouch_
+
+🔖[Paper](https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b)
+
+We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, decoherence, and localization of photoexcited states in conformationally disordered π-conjugated polymers. The dynamics are computed via wave-packet propagation using matrix product states and the time evolution block decimation method. The ultrafast (i.e., t < 10 fs) coupling of an exciton to C–C bond vibrations creates an exciton–polaron. The relatively short (ca. 10 monomers) exciton-phonon correlation length causes ultrafast exciton-site decoherence, which is observable on conformationally disordered chains as fluorescence depolarization. Dissipative coupling to the environment (modelled via quantum jumps) causes the localization of quasi-extended exciton states (QEESs) onto local exciton ground states (LEGSs, i.e., chromophores). This is observable as lifetime broadening of the 0–0 transition (and vibronic satellites) of the QEES in two-dimensional electronic coherence spectroscopy. However, as this process is incoherent, neither population increases of the LEGSs nor coherences with LEGSs are observable.
+
+## 🤖 Code #OpenScience
+
+<img align="right" height="165px" style="margin: 0 10px" src="https://github-readme-stats.vercel.app/api?username=jla-gardner&show_icons=true&theme=transparent">
+
+I am a keen proponent of open science, and so I ensure that all of my code is available on GitHub. I am also a strong believer in the importance of reproducibility, and I try to make all of my code as easy to use as possible.
+
+</br> 
+I am the lead developer of the following projects:
+
+<a href="https://github.com/jla-gardner/load-atoms">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=load-atoms&show_owner=true&theme=transparent">
+</a>
+<a href="https://github.com/jla-gardner/digital-experiments">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=digital-experiments&show_owner=true&theme=transparent">
+</a>
+<a href="https://github.com/jla-gardner/locache">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=locache&show_owner=true&theme=transparent">
+</a>

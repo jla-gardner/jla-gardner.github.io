@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="date" content=''>
+        <title>John Gardner</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="gh-md.css">
+        <style>
+            .markdown-body {
+                box-sizing: border-box;
+                min-width: 200px;
+                max-width: 980px;
+                margin: 0 auto;
+                padding: 45px;
+            }
+
+            @media (max-width: 767px) {
+                .markdown-body {
+                    padding: 15px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <article class="markdown-body"> <p><img align="right" height="200" style="border-radius: 50%; padding: 20px" src="imgs/me.jpeg"></p>
+<h1 id="john-gardner">John Gardner</h1>
+<p>I’m a DPhil student in the Department of Inorganic Chemistry at the
+University of Oxford. My research is funded by an <a
+href="https://www.linacre.ox.ac.uk/scholarships/epa-cephalosporin-scholarship">EPA
+Cephalosporin Scholarship</a> and supervised by <a
+href="https://www.chem.ox.ac.uk/people/volker-deringer">Prof. Volker
+Deringer</a>.</p>
+<p>I am broadly interested in <em>(modern)</em> Machine Learning and its
+application to materials science. My recent research interests include
+the investigation of synthetic data labels as a general pretraining task
+for atomistic deep learning, and the development of more rigorous
+testing frameworks for the validation of machine-learned interatomic
+potentials. Previously, I have also worked on interpretability
+methodology for computer vision models, and on the computational
+simulation of photo-dynamics in organic semiconductors.</p>
+<p>Before starting my PhD, I ranked 4th in my year at the University of
+Oxford, where I studied for an MChem in Chemistry. During the summer of
+my 3rd year, I worked as an intern at <a
+href="https://tpp-uk.com">TPP</a>, developing NLP-based ML models to
+perform accelerated disease diagnosis. After my undergrad, I then worked
+for 2 years as part of an <a
+href="https://ocadogroup.com/technology/research-lab/">ML research
+group</a> in industry, where my time was predominantly spent working
+with CV models for autonomous navigation and Monte-Carlo tree search for
+warehouse optimization. Simultaneously, I also completed an MSc in
+Computer Science and Data Analytics at the University of York, achieving
+a Distinction.</p>
+<div style="text-align: center">
+<p><a href="https://github.com/jla-gardner">
+<img height="40px" style="margin: 0 5px" src="imgs/github-mark.svg">
+</a>
+<a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en">
+<img height="40px" style="margin: 0 5px" src="imgs/google-scholar.png">
+</a> <a href="https://twitter.com/jla_gardner">
+<img height="40px" style="margin: 0 5px" src="imgs/twitter.png"> </a>
+<a href="https://www.linkedin.com/in/jla-gardner/">
+<img height="40px" style="margin: 0 5px" src="imgs/linkedin.png"> </a>
+<a href="https://orcid.org/0009-0006-7377-7146">
+<img height="40px" style="margin: 0 5px" src="imgs/orcid.png"> </a></p>
+</div>
+<h2 id="publications">📖 Publications</h2>
+<p><img align="right" width="400" style="padding: 0 20px" src="imgs/synth-data-paper.svg"></p>
+<h3
+id="synthetic-data-enable-experiments-in-atomistic-machine-learning"><strong>Synthetic
+data enable experiments in atomistic machine learning</strong></h3>
+<p><em><u>John L.A. Gardner</u>, Zoé Faure Beaulieu and Volker L.
+Deringer</em></p>
+<p>🔖<a href="">Paper</a> — 📝<a href="">Pre-print</a> — 🤖<a
+href="">Code</a></p>
+<p>Machine-learning models are increasingly used to predict properties
+of atoms in chemical systems. There have been major advances in
+developing descriptors and regression frameworks for this task,
+typically starting from (relatively) small sets of quantum-mechanical
+reference data. Larger datasets of this kind are becoming available, but
+remain expensive to generate. Here we demonstrate the use of a large
+dataset that we have “synthetically” labelled with per-atom energies
+from an existing ML potential model. The cheapness of this process,
+compared to the quantum-mechanical ground truth, allows us to generate
+millions of datapoints, in turn enabling rapid experimentation with
+atomistic ML models from the small- to the large-data regime. This
+approach allows us here to compare regression frameworks in depth, and
+to explore visualisation based on learned representations. We also show
+that learning synthetic data labels can be a useful pre-training task
+for subsequent fine-tuning on small datasets. In the future, we expect
+that our open-sourced dataset, and similar ones, will be useful in
+rapidly exploring deep-learning models in the limit of abundant chemical
+data.</p>
+<h3
+id="how-to-validate-machine-learned-interatomic-potentials"><strong>How
+to validate machine-learned interatomic potentials</strong></h3>
+<p><em>Joe. D. Morrow, <u>John L.A. Gardner</u> and Volker L.
+Deringer</em></p>
+<p>🔖<a href="https://doi.org/10.1063/5.0139611">Paper</a> — 📝<a
+href="https://arxiv.org/abs/2211.12484">Pre-print</a> — 🤖<a
+href="">Code</a></p>
+<p>Machine learning (ML) approaches enable large-scale atomistic
+simulations with near-quantum-mechanical accuracy. With the growing
+availability of these methods there arises a need for careful
+validation, particularly for physically agnostic models - that is, for
+potentials which extract the nature of atomic interactions from
+reference data. Here, we review the basic principles behind ML
+potentials and their validation for atomic-scale materials modeling. We
+discuss best practice in defining error metrics based on numerical
+performance as well as physically guided validation. We give specific
+recommendations that we hope will be useful for the wider community,
+including those researchers who intend to use ML potentials for
+materials “off the shelf”.</p>
+<h3
+id="using-spectroscopy-to-probe-relaxation-decoherence-and-localization-of-photoexcited-states-in-π-conjugated-polymers"><strong>Using
+spectroscopy to probe relaxation, decoherence, and localization of
+photoexcited states in π-conjugated polymers</strong></h3>
+<p><em>William Barford, <u>John L.A. Gardner</u>, and Jonathan R.
+Mannouch</em></p>
+<p>🔖<a
+href="https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b">Paper</a></p>
+<p>We use the coarse-grained Frenkel–Holstein model to simulate the
+relaxation, decoherence, and localization of photoexcited states in
+conformationally disordered π-conjugated polymers. The dynamics are
+computed via wave-packet propagation using matrix product states and the
+time evolution block decimation method. The ultrafast (i.e., t &lt; 10
+fs) coupling of an exciton to C–C bond vibrations creates an
+exciton–polaron. The relatively short (ca. 10 monomers) exciton-phonon
+correlation length causes ultrafast exciton-site decoherence, which is
+observable on conformationally disordered chains as fluorescence
+depolarization. Dissipative coupling to the environment (modelled via
+quantum jumps) causes the localization of quasi-extended exciton states
+(QEESs) onto local exciton ground states (LEGSs, i.e., chromophores).
+This is observable as lifetime broadening of the 0–0 transition (and
+vibronic satellites) of the QEES in two-dimensional electronic coherence
+spectroscopy. However, as this process is incoherent, neither population
+increases of the LEGSs nor coherences with LEGSs are observable.</p>
+<h2 id="code-openscience">🤖 Code #OpenScience</h2>
+<p><img align="right" height="165px" style="margin: 0 10px" src="https://github-readme-stats.vercel.app/api?username=jla-gardner&show_icons=true&theme=transparent"></p>
+<p>I am a keen proponent of open science, and so I ensure that all of my
+code is available on GitHub. I am also a strong believer in the
+importance of reproducibility, and I try to make all of my code as easy
+to use as possible.</p>
+<p></br> I am the lead developer of the following projects:</p>
+<p><a href="https://github.com/jla-gardner/load-atoms">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=load-atoms&show_owner=true&theme=transparent">
+</a> <a href="https://github.com/jla-gardner/digital-experiments">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=digital-experiments&show_owner=true&theme=transparent">
+</a> <a href="https://github.com/jla-gardner/locache">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=locache&show_owner=true&theme=transparent">
+</a></p> </article>
+    </body>
+</html>
