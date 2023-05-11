@@ -25,7 +25,7 @@ After my undergrad, I then worked for 2 years as part of an [ML research group](
     <img height="40px" style="margin: 0 5px" src="imgs/google-scholar.png">
 </a>
 <a href="https://twitter.com/jla_gardner">
-    <img height="40px" style="margin: 0 5px" src="imgs/twitter.png">
+    <img height="40px" style="margin: 0 5px" src="imgs/twitter.svg">
 </a>
 <a href="https://www.linkedin.com/in/jla-gardner/">
     <img height="40px" style="margin: 0 5px" src="imgs/linkedin.png">
@@ -47,6 +47,16 @@ _<u>John L.A. Gardner</u>, Zoé Faure Beaulieu and Volker L. Deringer_
 🔖[Paper](https://pubs.rsc.org/en/content/articlelanding/2023/dd/d2dd00137c) --- 📝[Pre-print](https://arxiv.org/abs/2211.16443) --- 🤖[Code](https://github.com/jla-gardner/synthetic-fine-tuning-experiments) --- 💿[Data](https://github.com/jla-gardner/carbon-data)
 
 Machine-learning models are increasingly used to predict properties of atoms in chemical systems. There have been major advances in developing descriptors and regression frameworks for this task, typically starting from (relatively) small sets of quantum-mechanical reference data. Larger datasets of this kind are becoming available, but remain expensive to generate. Here we demonstrate the use of a large dataset that we have “synthetically” labelled with per-atom energies from an existing ML potential model. The cheapness of this process, compared to the quantum-mechanical ground truth, allows us to generate millions of datapoints, in turn enabling rapid experimentation with atomistic ML models from the small- to the large-data regime. This approach allows us here to compare regression frameworks in depth, and to explore visualisation based on learned representations. We also show that learning synthetic data labels can be a useful pre-training task for subsequent fine-tuning on small datasets. In the future, we expect that our open-sourced dataset, and similar ones, will be useful in rapidly exploring deep-learning models in the limit of abundant chemical data.
+
+<img align="right" width="400" style="padding: 0 20px" src="imgs/cg-ZIFs.png">
+
+### **Coarse-grained versus fully atomistic machine learning for zeolitic imidazolate frameworks**
+
+_Zoé Faure Beaulieu, Thomas C. Nicholas, <u>John L. A. Gardner</u>, Andrew L. Goodwin, Volker L. Deringer_
+
+📝[Pre-print](https://arxiv.org/abs/2305.05536) --- 🤖[Code](https://github.com/ZoeFaureBeaulieu/cg-gprs) --- 💿[Data](https://github.com/tcnicholas/hZIF-data)
+
+Zeolitic imidazolate frameworks are widely thought of as being analogous to inorganic AB2 phases. We test the validity of this assumption by comparing simplified and fully atomistic machine-learning models for local environments in ZIFs. Our work addresses the central question to what extent chemical information can be "coarse-grained" in hybrid framework materials.
 
 <img align="right" width="400" style="padding: 0 20px" src="imgs/scaling-plot.png">
 
