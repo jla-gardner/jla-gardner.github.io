@@ -56,7 +56,7 @@ _Zoé Faure Beaulieu, Thomas C. Nicholas, <u>John L. A. Gardner</u>, Andrew L. G
 
 📝[Pre-print](https://arxiv.org/abs/2305.05536) --- 🤖[Code](https://github.com/ZoeFaureBeaulieu/cg-gprs) --- 💿[Data](https://github.com/tcnicholas/hZIF-data)
 
-Zeolitic imidazolate frameworks are widely thought of as being analogous to inorganic AB2 phases. We test the validity of this assumption by comparing simplified and fully atomistic machine-learning models for local environments in ZIFs. Our work addresses the central question to what extent chemical information can be "coarse-grained" in hybrid framework materials.
+Zeolitic imidazolate frameworks are widely thought of as being analogous to inorganic AB₂ phases. We test the validity of this assumption by comparing simplified and fully atomistic machine-learning models for local environments in ZIFs. Our work addresses the central question to what extent chemical information can be "coarse-grained" in hybrid framework materials.
 
 <img align="right" width="400" style="padding: 0 20px" src="imgs/scaling-plot.png">
 
@@ -74,9 +74,16 @@ Machine learning (ML) approaches enable large-scale atomistic simulations with n
 
 _William Barford, <u>John L.A. Gardner</u>, and Jonathan R. Mannouch_
 
-🔖[Paper](https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b)
+🔖[Paper](https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b) --- 📋[PDF](https://ora.ox.ac.uk/objects/uuid:c0fbda1b-cd53-481a-87ec-5d3d7a76efb7/download_file?safe_filename=barford.pdf&file_format=application%2Fpdf&type_of_work=Conference+item)
 
 We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, decoherence, and localization of photoexcited states in conformationally disordered π-conjugated polymers. The dynamics are computed via wave-packet propagation using matrix product states and the time evolution block decimation method. The ultrafast (i.e., t < 10 fs) coupling of an exciton to C–C bond vibrations creates an exciton–polaron. The relatively short (ca. 10 monomers) exciton-phonon correlation length causes ultrafast exciton-site decoherence, which is observable on conformationally disordered chains as fluorescence depolarization. Dissipative coupling to the environment (modelled via quantum jumps) causes the localization of quasi-extended exciton states (QEESs) onto local exciton ground states (LEGSs, i.e., chromophores). This is observable as lifetime broadening of the 0–0 transition (and vibronic satellites) of the QEES in two-dimensional electronic coherence spectroscopy. However, as this process is incoherent, neither population increases of the LEGSs nor coherences with LEGSs are observable.
+
+## Presentations
+
+### _Synthetic Data for Atomistic Machine Learning_
+
+-   [Talk and slides](https://drive.google.com/file/d/1VpN9N34vtPBvZ8NEbebjM02adPwKUtaH/view?usp=sharing) presented at the 2023 [SIMPLAIX Workshop](https://simplaix-workshop2023.h-its.org) for "Machine Learning for Multiscale Molecular Modeling".
+-   [Poster]() presented at the 2023 [CECAM PsiK Research Conference](https://sites.google.com/view/cecam-psik-2023/home).
 
 ## Other Works
 
@@ -90,7 +97,7 @@ My MSc Thesis. [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MSc-T
 
 ## 🤖 Code #OpenScience
 
-<img align="right" height="165px" style="margin: 0 10px" src="https://github-readme-stats.vercel.app/api?username=jla-gardner&show_icons=true&theme=transparent">
+<img align="right" height="150px" style="margin: 0 10px" src="https://github-readme-stats.vercel.app/api?username=jla-gardner&show_icons=true&theme=transparent">
 
 I am a keen proponent of open science, and so I ensure that all of my code is available on GitHub. I am also a strong believer in the importance of reproducibility, and I try to make all of my code as easy to use as possible.
 
