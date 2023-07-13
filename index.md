@@ -7,7 +7,7 @@ title: "John Gardner"
 # John Gardner
 
 I'm a DPhil student in the Department of Inorganic Chemistry at the University of Oxford.
-My research is funded by an [EPA Cephalosporin Scholarship](https://www.linacre.ox.ac.uk/scholarships/epa-cephalosporin-scholarship) and supervised by [Prof. Volker Deringer](https://www.chem.ox.ac.uk/people/volker-deringer).
+My research is supervised by [Prof. Volker Deringer](https://www.chem.ox.ac.uk/people/volker-deringer) and funded by an [EPA Cephalosporin Scholarship](https://www.linacre.ox.ac.uk/scholarships/epa-cephalosporin-scholarship), an EPSRC DTP award and directly by the [Department of Chemistry, University of Oxford](https://www.chem.ox.ac.uk).
 
 I am broadly interested in _(modern)_ Machine Learning and its application to materials science.
 My recent research interests include the investigation of synthetic data labels as a general pretraining task for atomistic deep learning, and the development of more rigorous testing frameworks for the validation of machine-learned interatomic potentials.
