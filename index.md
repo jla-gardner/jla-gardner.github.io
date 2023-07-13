@@ -87,21 +87,14 @@ We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, d
 
 ## Other Works
 
-### **Applying Two Dimensional Spectroscopy to Study the Dynamics of Photo-excited States in $\pi$-Conjugated Polymers**
+-   **Applying Two Dimensional Spectroscopy to Study the Dynamics of Photo-excited States in $\pi$-Conjugated Polymers** - My MChem Masters Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf)
 
-My MChem Masters Thesis. [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf)
-
-### **Using Neural Network Interpretability Methods to Understand Knowledge Distillation**
-
-My MSc Thesis. [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf)
+-   **Using Neural Network Interpretability Methods to Understand Knowledge Distillation** - My MSc Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf)
 
 ## 🤖 Code #OpenScience
 
-<img align="right" height="150px" style="margin: 0 10px" src="https://github-readme-stats.vercel.app/api?username=jla-gardner&show_icons=true&theme=transparent">
-
 I am a keen proponent of open science, and so I ensure that all of my code is available on GitHub. I am also a strong believer in the importance of reproducibility, and I try to make all of my code as easy to use as possible.
 
-</br> </br>
 I am the lead developer of the following projects:
 
 <a href="https://github.com/jla-gardner/load-atoms">
