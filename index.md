@@ -38,6 +38,16 @@ After my undergrad, I then worked for 2 years as part of an [ML research group](
 
 ## 📖 Publications
 
+<img align="right" width="400" style="padding: 0 20px" src="imgs/nnp-pre-train-source.svg">
+
+### **Synthetic pre-training for neural-network interatomic potentials**
+
+_<u>John L.A. Gardner</u>, Kathryn T. Baker and Volker L. Deringer_
+
+📝[Pre-print](https://arxiv.org/abs/2307.15714) --- 🤖[Code](https://github.com/jla-gardner/nnp-pre-training/tree/master)
+
+Machine learning (ML) based interatomic potentials have transformed the field of atomistic materials modelling. However, ML potentials depend critically on the quality and quantity of quantum-mechanical reference data with which they are trained, and therefore develop- ing datasets and training pipelines is becoming an increasingly central challenge. Leveraging the idea of “synthetic” (artificial) data that is common in other areas of ML research, we here show that synthetic atomistic data, themselves obtained at scale with an existing ML po- tential, constitute a useful pre-training task for neural-network interatomic potential models. Once pre-trained with a large synthetic dataset, these models can be fine-tuned on a much smaller, quantum-mechanical one, improving numerical accuracy and stability in computa- tional practice. We demonstrate feasibility for a series of equivariant graph-neural-network potentials for carbon, and we carry out initial experiments to test the limits of the approach.
+
 <img align="right" width="400" style="padding: 0 20px" src="imgs/synth-data-paper.svg">
 
 ### **Synthetic data enable experiments in atomistic machine learning**
@@ -95,14 +105,31 @@ We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, d
 
 I am a keen proponent of open science, and so I ensure that all of my code is available on GitHub. I am also a strong believer in the importance of reproducibility, and I try to make all of my code as easy to use as possible.
 
-I am the lead developer of the following projects:
+Among other projects, I have developed the following packages:
 
-<a href="https://github.com/jla-gardner/load-atoms">
+<img align="right" width="200" style="padding: 0 20px" src="https://raw.githubusercontent.com/jla-gardner/load-atoms/main/dev/docs/source/logo.svg">
+
+### Load Atoms
+
+"A package for loading atomistic databases. (Large Open Access Datasets for ATOmistic Materials Science)."
+[Website](https://jla-gardner.github.io/load-atoms/).
+
+### Locache
+
+"A single-file utility library for caching the results of deterministic and pure function calls to disk, exposed via the @persist decorator.
+These caches are persistent across runs of the program. If changes to the function's source code are detected, the cache is reset. This can also be manually performed with the reset function."
+[Website](https://github.com/jla-gardner/locache).
+
+### Digital Experiments
+
+"A lightweight python library for keeping track of, and optimizing, configuration and results for digital experiments." [Website](https://github.com/jla-gardner/digital-experiments).
+
+<a href="https://jla-gardner.github.io/load-atoms/">
 <img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=load-atoms&show_owner=true&theme=transparent">
-</a>
-<a href="https://github.com/jla-gardner/digital-experiments">
-<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=digital-experiments&show_owner=true&theme=transparent">
 </a>
 <a href="https://github.com/jla-gardner/locache">
 <img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=locache&show_owner=true&theme=transparent">
+</a>
+<a href="https://github.com/jla-gardner/digital-experiments">
+<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=digital-experiments&show_owner=true&theme=transparent">
 </a>
