@@ -2,7 +2,7 @@
 title: "John Gardner"
 ---
 
-<img align="right" height="200" style="border-radius: 50%; padding: 20px" src="imgs/me.jpeg">
+<img align="right" height="200" style="border-radius: 50%; padding: 20px" src="imgs/me.png">
 
 # John Gardner
 
@@ -64,7 +64,7 @@ Machine-learning models are increasingly used to predict properties of atoms in 
 
 _Zoé Faure Beaulieu, Thomas C. Nicholas, <u>John L. A. Gardner</u>, Andrew L. Goodwin, Volker L. Deringer_
 
-📝[Pre-print](https://arxiv.org/abs/2305.05536) --- 🤖[Code](https://github.com/ZoeFaureBeaulieu/cg-gprs) --- 💿[Data](https://github.com/tcnicholas/hZIF-data)
+🔖[Paper](https://pubs.rsc.org/en/content/articlelanding/2023/CC/d3cc02265j) --- 📝[Pre-print](https://arxiv.org/abs/2305.05536) --- 🤖[Code](https://github.com/ZoeFaureBeaulieu/cg-gprs) --- 💿[Data](https://github.com/tcnicholas/hZIF-data)
 
 Zeolitic imidazolate frameworks are widely thought of as being analogous to inorganic AB₂ phases. We test the validity of this assumption by comparing simplified and fully atomistic machine-learning models for local environments in ZIFs. Our work addresses the central question to what extent chemical information can be "coarse-grained" in hybrid framework materials.
 
@@ -94,6 +94,7 @@ We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, d
 
 -   [Talk and slides](https://drive.google.com/file/d/1VpN9N34vtPBvZ8NEbebjM02adPwKUtaH/view?usp=sharing) presented at the 2023 [SIMPLAIX Workshop](https://simplaix-workshop2023.h-its.org) for "Machine Learning for Multiscale Molecular Modeling".
 -   [Poster]() presented at the 2023 [CECAM PsiK Research Conference](https://sites.google.com/view/cecam-psik-2023/home).
+-   [Poster](https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf) presented at the 2023 [NeurIPs @ Cambridge meetup](https://www.neuripsmeetupcambridge.info)
 
 ## Other Works
 
