@@ -44,7 +44,7 @@ After my undergrad, I then worked for 2 years as part of an [ML research group](
 
 _<u>John L.A. Gardner</u>, Kathryn T. Baker and Volker L. Deringer_
 
-📝[Pre-print](https://arxiv.org/abs/2307.15714) --- 🤖[Code](https://github.com/jla-gardner/nnp-pre-training/tree/master)
+🔖[Paper](https://iopscience.iop.org/article/10.1088/2632-2153/ad1626) --- 📝[Pre-print](https://arxiv.org/abs/2307.15714) --- 🤖[Code](https://github.com/jla-gardner/nnp-pre-training/tree/master)
 
 Machine learning (ML) based interatomic potentials have transformed the field of atomistic materials modelling. However, ML potentials depend critically on the quality and quantity of quantum-mechanical reference data with which they are trained, and therefore develop- ing datasets and training pipelines is becoming an increasingly central challenge. Leveraging the idea of “synthetic” (artificial) data that is common in other areas of ML research, we here show that synthetic atomistic data, themselves obtained at scale with an existing ML po- tential, constitute a useful pre-training task for neural-network interatomic potential models. Once pre-trained with a large synthetic dataset, these models can be fine-tuned on a much smaller, quantum-mechanical one, improving numerical accuracy and stability in computa- tional practice. We demonstrate feasibility for a series of equivariant graph-neural-network potentials for carbon, and we carry out initial experiments to test the limits of the approach.
 
