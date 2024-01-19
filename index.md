@@ -90,8 +90,7 @@ We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, d
 
 ## Presentations
 
-### _Synthetic Data for Atomistic Machine Learning_
-
+-   [Poster](https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf) presented at the 2023 [NeurIPs @ Cambridge meetup](https://www.neuripsmeetupcambridge.info)
 -   [Talk and slides](https://drive.google.com/file/d/1VpN9N34vtPBvZ8NEbebjM02adPwKUtaH/view?usp=sharing) presented at the 2023 [SIMPLAIX Workshop](https://simplaix-workshop2023.h-its.org) for "Machine Learning for Multiscale Molecular Modeling".
 -   [Poster]() presented at the 2023 [CECAM PsiK Research Conference](https://sites.google.com/view/cecam-psik-2023/home).
 -   [Poster](https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf) presented at the 2023 [NeurIPs @ Cambridge meetup](https://www.neuripsmeetupcambridge.info)
@@ -102,35 +101,25 @@ We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, d
 
 -   **Using Neural Network Interpretability Methods to Understand Knowledge Distillation** - My MSc Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf)
 
-## 🤖 Code #OpenScience
+## 🤖 Code 
 
-I am a keen proponent of open science, and so I ensure that all of my code is available on GitHub. I am also a strong believer in the importance of reproducibility, and I try to make all of my code as easy to use as possible.
+I enjoy coding, both for my research and for fun. My (current) favourite languages are Python and Julia, but I also have professional experience with C, Java, JavaScript and TypeScript.
 
-Among other projects, I have developed the following packages:
+As part of my DPhil, I have developed and open-sourced the following `pip`-installable packages, both to accelerate my own research and to hopefully help others too:
 
-<img align="right" width="200" style="padding: 0 20px" src="https://raw.githubusercontent.com/jla-gardner/load-atoms/main/dev/docs/source/logo.svg">
 
-### Load Atoms
+### `load-atoms`
 
-"A package for loading atomistic databases. (Large Open Access Datasets for ATOmistic Materials Science)."
-[Website](https://jla-gardner.github.io/load-atoms/).
+> "A package for loading atomistic databases. (Large Open Access Datasets for ATOmistic Materials Science)." \
+> [docs](https://jla-gardner.github.io/load-atoms/) $\cdot$ [repo](https://github.com/jla-gardner/load-atoms) $\cdot$ [pypi](https://pypi.org/project/load-atoms/)
 
-### Locache
+### `locache`
 
-"A single-file utility library for caching the results of deterministic and pure function calls to disk, exposed via the @persist decorator.
-These caches are persistent across runs of the program. If changes to the function's source code are detected, the cache is reset. This can also be manually performed with the reset function."
-[Website](https://github.com/jla-gardner/locache).
+> "A single-file utility library for caching the results of deterministic and pure function calls to disk" \
+> [repo](https://github.com/jla-gardner/locache) $\cdot$ [pypi](https://pypi.org/project/locache/)
 
-### Digital Experiments
+### `digital-experiments`
 
-"A lightweight python library for keeping track of, and optimizing, configuration and results for digital experiments." [Website](https://github.com/jla-gardner/digital-experiments).
+> "A lightweight python library for keeping track of, and optimizing, configuration and results for digital experiments." \
+> [docs](https://jla-gardner.github.io/digital-experiments/) $\cdot$ [repo](https://github.com/jla-gardner/digital-experiments) $\cdot$ [pypi](https://pypi.org/project/digital-experiments/)
 
-<a href="https://jla-gardner.github.io/load-atoms/">
-<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=load-atoms&show_owner=true&theme=transparent">
-</a>
-<a href="https://github.com/jla-gardner/locache">
-<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=locache&show_owner=true&theme=transparent">
-</a>
-<a href="https://github.com/jla-gardner/digital-experiments">
-<img width="48%" style="margin: 3px 0.5%" src="https://github-readme-stats.vercel.app/api/pin/?username=jla-gardner&repo=digital-experiments&show_owner=true&theme=transparent">
-</a>
