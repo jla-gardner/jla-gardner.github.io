@@ -88,18 +88,13 @@ _William Barford, <u>John L.A. Gardner</u>, and Jonathan R. Mannouch_
 
 We use the coarse-grained Frenkel–Holstein model to simulate the relaxation, decoherence, and localization of photoexcited states in conformationally disordered π-conjugated polymers. The dynamics are computed via wave-packet propagation using matrix product states and the time evolution block decimation method. The ultrafast (i.e., t < 10 fs) coupling of an exciton to C–C bond vibrations creates an exciton–polaron. The relatively short (ca. 10 monomers) exciton-phonon correlation length causes ultrafast exciton-site decoherence, which is observable on conformationally disordered chains as fluorescence depolarization. Dissipative coupling to the environment (modelled via quantum jumps) causes the localization of quasi-extended exciton states (QEESs) onto local exciton ground states (LEGSs, i.e., chromophores). This is observable as lifetime broadening of the 0–0 transition (and vibronic satellites) of the QEES in two-dimensional electronic coherence spectroscopy. However, as this process is incoherent, neither population increases of the LEGSs nor coherences with LEGSs are observable.
 
-## Presentations
+## 🎤 Presentations
 
 -   [Poster](https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf) presented at the 2023 [NeurIPs @ Cambridge meetup](https://www.neuripsmeetupcambridge.info)
 -   [Talk and slides](https://drive.google.com/file/d/1VpN9N34vtPBvZ8NEbebjM02adPwKUtaH/view?usp=sharing) presented at the 2023 [SIMPLAIX Workshop](https://simplaix-workshop2023.h-its.org) for "Machine Learning for Multiscale Molecular Modeling".
 -   [Poster]() presented at the 2023 [CECAM PsiK Research Conference](https://sites.google.com/view/cecam-psik-2023/home).
 -   [Poster](https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf) presented at the 2023 [NeurIPs @ Cambridge meetup](https://www.neuripsmeetupcambridge.info)
 
-## Other Works
-
--   **Applying Two Dimensional Spectroscopy to Study the Dynamics of Photo-excited States in $\pi$-Conjugated Polymers** - My MChem Masters Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf)
-
--   **Using Neural Network Interpretability Methods to Understand Knowledge Distillation** - My MSc Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf)
 
 ## 🤖 Code 
 
@@ -123,3 +118,9 @@ As part of my DPhil, I have developed and open-sourced the following `pip`-insta
 > "A lightweight python library for keeping track of, and optimizing, configuration and results for digital experiments." \
 > [docs](https://jla-gardner.github.io/digital-experiments/) $\cdot$ [repo](https://github.com/jla-gardner/digital-experiments) $\cdot$ [pypi](https://pypi.org/project/digital-experiments/)
 
+
+## 🎓 Other Works
+
+-   **Applying Two Dimensional Spectroscopy to Study the Dynamics of Photo-excited States in $\pi$-Conjugated Polymers** - My MChem Masters Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf)
+
+-   **Using Neural Network Interpretability Methods to Understand Knowledge Distillation** - My MSc Thesis - [Link](https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf)

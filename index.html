@@ -10,15 +10,60 @@
         <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="gh-md.css">
         <style>
+            body {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+                position: relative;
+            }
             .markdown-body {
                 box-sizing: border-box;
                 min-width: 200px;
-                max-width: 980px;
+                max-width: 780px;
                 margin: 0 auto;
                 padding: 45px;
             }
-
+            .toc {
+                position: fixed;
+                top: 20px;
+                right: calc((100% - 1200px) / 2 + 20px);
+                width: 200px;
+                max-height: calc(100vh - 40px);
+                overflow-y: auto;
+                padding: 20px;
+                font-size: 14px;
+                font-family: 'Lato', sans-serif;
+            }
+            .toc ul {
+                list-style-type: none;
+                padding-left: 0;
+            }
+            .toc li {
+                margin-bottom: 5px;
+            }
+            .toc a {
+                color: #666;
+                text-decoration: none;
+            }
+            .toc a:hover {
+                text-decoration: underline;
+            }
+            .toc .active {
+                font-weight: bold;
+                color: #333;
+            }
+            @media (max-width: 1200px) {
+                .toc {
+                    display: none;
+                }
+                .markdown-body {
+                    max-width: 100%;
+                }
+            }
             @media (max-width: 767px) {
+                body {
+                    padding: 15px;
+                }
                 .markdown-body {
                     padding: 15px;
                 }
@@ -26,236 +71,315 @@
         </style>
     </head>
     <body>
-        <article class="markdown-body"> <p><img align="right" height="200" style="border-radius: 50%; padding: 20px" src="imgs/me.png"></p>
-<h1 id="john-gardner">John Gardner</h1>
-<p>I’m a DPhil student in the Department of Inorganic Chemistry at the
-University of Oxford. My research is supervised by <a
-href="https://www.chem.ox.ac.uk/people/volker-deringer">Prof. Volker
-Deringer</a> and funded by an <a
-href="https://www.linacre.ox.ac.uk/scholarships/epa-cephalosporin-scholarship">EPA
-Cephalosporin Scholarship</a>, an EPSRC DTP award and directly by the <a
-href="https://www.chem.ox.ac.uk">Department of Chemistry, University of
-Oxford</a>.</p>
-<p>I am broadly interested in <em>(modern)</em> Machine Learning and its
-application to materials science. My recent research interests include
-the investigation of synthetic data labels as a general pretraining task
-for atomistic deep learning, and the development of more rigorous
-testing frameworks for the validation of machine-learned interatomic
-potentials. Previously, I have also worked on interpretability
-methodology for computer vision models, and on the computational
-simulation of photo-dynamics in organic semiconductors.</p>
-<p>Before starting my PhD, I ranked 4th in my year at the University of
-Oxford, where I studied for an MChem in Chemistry. During the summer of
-my 3rd year, I worked as an intern at <a
-href="https://tpp-uk.com">TPP</a>, developing NLP-based ML models to
-perform accelerated disease diagnosis. After my undergrad, I then worked
-for 2 years as part of an <a
-href="https://ocadogroup.com/technology/research-lab/">ML research
-group</a> in industry, where my time was predominantly spent working
-with CV models for autonomous navigation and Monte-Carlo tree search for
-warehouse optimization. Simultaneously, I also completed an MSc in
-Computer Science and Data Analytics at the University of York, achieving
-a Distinction.</p>
-<div style="text-align: center">
-<p><a href="https://github.com/jla-gardner">
-<img height="40px" style="margin: 0 5px" src="imgs/github-mark.svg">
-</a>
-<a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en">
-<img height="40px" style="margin: 0 5px" src="imgs/google-scholar.png">
-</a> <a href="https://twitter.com/jla_gardner">
-<img height="40px" style="margin: 0 5px" src="imgs/twitter.svg"> </a>
-<a href="https://www.linkedin.com/in/jla-gardner/">
-<img height="40px" style="margin: 0 5px" src="imgs/linkedin.png"> </a>
-<a href="https://orcid.org/0009-0006-7377-7146">
-<img height="40px" style="margin: 0 5px" src="imgs/orcid.png"> </a></p>
-</div>
-<h2 id="publications">📖 Publications</h2>
-<p><img align="right" width="400" style="padding: 0 20px" src="imgs/nnp-pre-train-source.svg"></p>
-<h3
-id="synthetic-pre-training-for-neural-network-interatomic-potentials"><strong>Synthetic
-pre-training for neural-network interatomic potentials</strong></h3>
-<p><em><u>John L.A. Gardner</u>, Kathryn T. Baker and Volker L.
-Deringer</em></p>
-<p>🔖<a
-href="https://iopscience.iop.org/article/10.1088/2632-2153/ad1626">Paper</a>
-— 📝<a href="https://arxiv.org/abs/2307.15714">Pre-print</a> — 🤖<a
-href="https://github.com/jla-gardner/nnp-pre-training/tree/master">Code</a></p>
-<p>Machine learning (ML) based interatomic potentials have transformed
-the field of atomistic materials modelling. However, ML potentials
-depend critically on the quality and quantity of quantum-mechanical
-reference data with which they are trained, and therefore develop- ing
-datasets and training pipelines is becoming an increasingly central
-challenge. Leveraging the idea of “synthetic” (artificial) data that is
-common in other areas of ML research, we here show that synthetic
-atomistic data, themselves obtained at scale with an existing ML po-
-tential, constitute a useful pre-training task for neural-network
-interatomic potential models. Once pre-trained with a large synthetic
-dataset, these models can be fine-tuned on a much smaller,
-quantum-mechanical one, improving numerical accuracy and stability in
-computa- tional practice. We demonstrate feasibility for a series of
-equivariant graph-neural-network potentials for carbon, and we carry out
-initial experiments to test the limits of the approach.</p>
-<p><img align="right" width="400" style="padding: 0 20px" src="imgs/synth-data-paper.svg"></p>
-<h3
-id="synthetic-data-enable-experiments-in-atomistic-machine-learning"><strong>Synthetic
-data enable experiments in atomistic machine learning</strong></h3>
-<p><em><u>John L.A. Gardner</u>, Zoé Faure Beaulieu and Volker L.
-Deringer</em></p>
-<p>🔖<a
-href="https://pubs.rsc.org/en/content/articlelanding/2023/dd/d2dd00137c">Paper</a>
-— 📝<a href="https://arxiv.org/abs/2211.16443">Pre-print</a> — 🤖<a
-href="https://github.com/jla-gardner/synthetic-fine-tuning-experiments">Code</a>
-— 💿<a href="https://github.com/jla-gardner/carbon-data">Data</a></p>
-<p>Machine-learning models are increasingly used to predict properties
-of atoms in chemical systems. There have been major advances in
-developing descriptors and regression frameworks for this task,
-typically starting from (relatively) small sets of quantum-mechanical
-reference data. Larger datasets of this kind are becoming available, but
-remain expensive to generate. Here we demonstrate the use of a large
-dataset that we have “synthetically” labelled with per-atom energies
-from an existing ML potential model. The cheapness of this process,
-compared to the quantum-mechanical ground truth, allows us to generate
-millions of datapoints, in turn enabling rapid experimentation with
-atomistic ML models from the small- to the large-data regime. This
-approach allows us here to compare regression frameworks in depth, and
-to explore visualisation based on learned representations. We also show
-that learning synthetic data labels can be a useful pre-training task
-for subsequent fine-tuning on small datasets. In the future, we expect
-that our open-sourced dataset, and similar ones, will be useful in
-rapidly exploring deep-learning models in the limit of abundant chemical
-data.</p>
-<p><img align="right" width="400" style="padding: 0 20px" src="imgs/cg-ZIFs.png"></p>
-<h3
-id="coarse-grained-versus-fully-atomistic-machine-learning-for-zeolitic-imidazolate-frameworks"><strong>Coarse-grained
-versus fully atomistic machine learning for zeolitic imidazolate
-frameworks</strong></h3>
-<p><em>Zoé Faure Beaulieu, Thomas C. Nicholas, <u>John L. A.
-Gardner</u>, Andrew L. Goodwin, Volker L. Deringer</em></p>
-<p>🔖<a
-href="https://pubs.rsc.org/en/content/articlelanding/2023/CC/d3cc02265j">Paper</a>
-— 📝<a href="https://arxiv.org/abs/2305.05536">Pre-print</a> — 🤖<a
-href="https://github.com/ZoeFaureBeaulieu/cg-gprs">Code</a> — 💿<a
-href="https://github.com/tcnicholas/hZIF-data">Data</a></p>
-<p>Zeolitic imidazolate frameworks are widely thought of as being
-analogous to inorganic AB₂ phases. We test the validity of this
-assumption by comparing simplified and fully atomistic machine-learning
-models for local environments in ZIFs. Our work addresses the central
-question to what extent chemical information can be “coarse-grained” in
-hybrid framework materials.</p>
-<p><img align="right" width="400" style="padding: 0 20px" src="imgs/scaling-plot.png"></p>
-<h3
-id="how-to-validate-machine-learned-interatomic-potentials"><strong>How
-to validate machine-learned interatomic potentials</strong></h3>
-<p><em>Joe. D. Morrow, <u>John L.A. Gardner</u> and Volker L.
-Deringer</em></p>
-<p>🔖<a href="https://doi.org/10.1063/5.0139611">Paper</a> — 📝<a
-href="https://arxiv.org/abs/2211.12484">Pre-print</a> — 🤖<a
-href="https://github.com/MorrowChem/how-to-validate-potentials">Code</a></p>
-<p>Machine learning (ML) approaches enable large-scale atomistic
-simulations with near-quantum-mechanical accuracy. With the growing
-availability of these methods there arises a need for careful
-validation, particularly for physically agnostic models - that is, for
-potentials which extract the nature of atomic interactions from
-reference data. Here, we review the basic principles behind ML
-potentials and their validation for atomic-scale materials modeling. We
-discuss best practice in defining error metrics based on numerical
-performance as well as physically guided validation. We give specific
-recommendations that we hope will be useful for the wider community,
-including those researchers who intend to use ML potentials for
-materials “off the shelf”.</p>
-<p><img align="right" height="200" style="padding: 0 20px" src="imgs/2d-spect.gif"></p>
-<h3
-id="using-spectroscopy-to-probe-relaxation-decoherence-and-localization-of-photoexcited-states-in-π-conjugated-polymers"><strong>Using
-spectroscopy to probe relaxation, decoherence, and localization of
-photoexcited states in π-conjugated polymers</strong></h3>
-<p><em>William Barford, <u>John L.A. Gardner</u>, and Jonathan R.
-Mannouch</em></p>
-<p>🔖<a
-href="https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b">Paper</a>
-— 📋<a
-href="https://ora.ox.ac.uk/objects/uuid:c0fbda1b-cd53-481a-87ec-5d3d7a76efb7/download_file?safe_filename=barford.pdf&amp;file_format=application%2Fpdf&amp;type_of_work=Conference+item">PDF</a></p>
-<p>We use the coarse-grained Frenkel–Holstein model to simulate the
-relaxation, decoherence, and localization of photoexcited states in
-conformationally disordered π-conjugated polymers. The dynamics are
-computed via wave-packet propagation using matrix product states and the
-time evolution block decimation method. The ultrafast (i.e., t &lt; 10
-fs) coupling of an exciton to C–C bond vibrations creates an
-exciton–polaron. The relatively short (ca. 10 monomers) exciton-phonon
-correlation length causes ultrafast exciton-site decoherence, which is
-observable on conformationally disordered chains as fluorescence
-depolarization. Dissipative coupling to the environment (modelled via
-quantum jumps) causes the localization of quasi-extended exciton states
-(QEESs) onto local exciton ground states (LEGSs, i.e., chromophores).
-This is observable as lifetime broadening of the 0–0 transition (and
-vibronic satellites) of the QEES in two-dimensional electronic coherence
-spectroscopy. However, as this process is incoherent, neither population
-increases of the LEGSs nor coherences with LEGSs are observable.</p>
-<h2 id="presentations">Presentations</h2>
-<ul>
-<li><a
-href="https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf">Poster</a>
-presented at the 2023 <a
-href="https://www.neuripsmeetupcambridge.info">NeurIPs @ Cambridge
-meetup</a></li>
-<li><a
-href="https://drive.google.com/file/d/1VpN9N34vtPBvZ8NEbebjM02adPwKUtaH/view?usp=sharing">Talk
-and slides</a> presented at the 2023 <a
-href="https://simplaix-workshop2023.h-its.org">SIMPLAIX Workshop</a> for
-“Machine Learning for Multiscale Molecular Modeling”.</li>
-<li><a href="">Poster</a> presented at the 2023 <a
-href="https://sites.google.com/view/cecam-psik-2023/home">CECAM PsiK
-Research Conference</a>.</li>
-<li><a
-href="https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf">Poster</a>
-presented at the 2023 <a
-href="https://www.neuripsmeetupcambridge.info">NeurIPs @ Cambridge
-meetup</a></li>
-</ul>
-<h2 id="other-works">Other Works</h2>
-<ul>
-<li><p><strong>Applying Two Dimensional Spectroscopy to Study the
-Dynamics of Photo-excited States in <span
-class="math inline"><em>π</em></span>-Conjugated Polymers</strong> - My
-MChem Masters Thesis - <a
-href="https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf">Link</a></p></li>
-<li><p><strong>Using Neural Network Interpretability Methods to
-Understand Knowledge Distillation</strong> - My MSc Thesis - <a
-href="https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf">Link</a></p></li>
-</ul>
-<h2 id="code">🤖 Code</h2>
-<p>I enjoy coding, both for my research and for fun. My (current)
-favourite languages are Python and Julia, but I also have professional
-experience with C, Java, JavaScript and TypeScript.</p>
-<p>As part of my DPhil, I have developed and open-sourced the following
-<code>pip</code>-installable packages, both to accelerate my own
-research and to hopefully help others too:</p>
-<h3 id="load-atoms"><code>load-atoms</code></h3>
-<blockquote>
-<p>“A package for loading atomistic databases. (Large Open Access
-Datasets for ATOmistic Materials Science).”<br />
-<a href="https://jla-gardner.github.io/load-atoms/">docs</a> <span
-class="math inline">⋅</span> <a
-href="https://github.com/jla-gardner/load-atoms">repo</a> <span
-class="math inline">⋅</span> <a
-href="https://pypi.org/project/load-atoms/">pypi</a></p>
-</blockquote>
-<h3 id="locache"><code>locache</code></h3>
-<blockquote>
-<p>“A single-file utility library for caching the results of
-deterministic and pure function calls to disk”<br />
-<a href="https://github.com/jla-gardner/locache">repo</a> <span
-class="math inline">⋅</span> <a
-href="https://pypi.org/project/locache/">pypi</a></p>
-</blockquote>
-<h3 id="digital-experiments"><code>digital-experiments</code></h3>
-<blockquote>
-<p>“A lightweight python library for keeping track of, and optimizing,
-configuration and results for digital experiments.”<br />
-<a href="https://jla-gardner.github.io/digital-experiments/">docs</a>
-<span class="math inline">⋅</span> <a
-href="https://github.com/jla-gardner/digital-experiments">repo</a> <span
-class="math inline">⋅</span> <a
-href="https://pypi.org/project/digital-experiments/">pypi</a></p>
-</blockquote> </article>
+        <nav id="toc" class="toc"></nav>
+        <article class="markdown-body">
+            <p><img align="right" height="200" style="border-radius: 50%; padding: 20px" src="imgs/me.png"></p>
+            <h1 id="john-gardner">John Gardner</h1>
+            <p>I’m a DPhil student in the Department of Inorganic
+            Chemistry at the University of Oxford. My research is
+            supervised by <a
+            href="https://www.chem.ox.ac.uk/people/volker-deringer">Prof. Volker
+            Deringer</a> and funded by an <a
+            href="https://www.linacre.ox.ac.uk/scholarships/epa-cephalosporin-scholarship">EPA
+            Cephalosporin Scholarship</a>, an EPSRC DTP award and
+            directly by the <a
+            href="https://www.chem.ox.ac.uk">Department of Chemistry,
+            University of Oxford</a>.</p>
+            <p>I am broadly interested in <em>(modern)</em> Machine
+            Learning and its application to materials science. My recent
+            research interests include the investigation of synthetic
+            data labels as a general pretraining task for atomistic deep
+            learning, and the development of more rigorous testing
+            frameworks for the validation of machine-learned interatomic
+            potentials. Previously, I have also worked on
+            interpretability methodology for computer vision models, and
+            on the computational simulation of photo-dynamics in organic
+            semiconductors.</p>
+            <p>Before starting my PhD, I ranked 4th in my year at the
+            University of Oxford, where I studied for an MChem in
+            Chemistry. During the summer of my 3rd year, I worked as an
+            intern at <a href="https://tpp-uk.com">TPP</a>, developing
+            NLP-based ML models to perform accelerated disease
+            diagnosis. After my undergrad, I then worked for 2 years as
+            part of an <a
+            href="https://ocadogroup.com/technology/research-lab/">ML
+            research group</a> in industry, where my time was
+            predominantly spent working with CV models for autonomous
+            navigation and Monte-Carlo tree search for warehouse
+            optimization. Simultaneously, I also completed an MSc in
+            Computer Science and Data Analytics at the University of
+            York, achieving a Distinction.</p>
+            <div style="text-align: center">
+            <p><a href="https://github.com/jla-gardner">
+            <img height="40px" style="margin: 0 5px" src="imgs/github-mark.svg">
+            </a>
+            <a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en">
+            <img height="40px" style="margin: 0 5px" src="imgs/google-scholar.png">
+            </a> <a href="https://twitter.com/jla_gardner">
+            <img height="40px" style="margin: 0 5px" src="imgs/twitter.svg">
+            </a> <a href="https://www.linkedin.com/in/jla-gardner/">
+            <img height="40px" style="margin: 0 5px" src="imgs/linkedin.png">
+            </a> <a href="https://orcid.org/0009-0006-7377-7146">
+            <img height="40px" style="margin: 0 5px" src="imgs/orcid.png">
+            </a></p>
+            </div>
+            <h2 id="publications">📖 Publications</h2>
+            <p><img align="right" width="400" style="padding: 0 20px" src="imgs/nnp-pre-train-source.svg"></p>
+            <h3
+            id="synthetic-pre-training-for-neural-network-interatomic-potentials"><strong>Synthetic
+            pre-training for neural-network interatomic
+            potentials</strong></h3>
+            <p><em><u>John L.A. Gardner</u>, Kathryn T. Baker and Volker
+            L. Deringer</em></p>
+            <p>🔖<a
+            href="https://iopscience.iop.org/article/10.1088/2632-2153/ad1626">Paper</a>
+            — 📝<a href="https://arxiv.org/abs/2307.15714">Pre-print</a>
+            — 🤖<a
+            href="https://github.com/jla-gardner/nnp-pre-training/tree/master">Code</a></p>
+            <p>Machine learning (ML) based interatomic potentials have
+            transformed the field of atomistic materials modelling.
+            However, ML potentials depend critically on the quality and
+            quantity of quantum-mechanical reference data with which
+            they are trained, and therefore develop- ing datasets and
+            training pipelines is becoming an increasingly central
+            challenge. Leveraging the idea of “synthetic” (artificial)
+            data that is common in other areas of ML research, we here
+            show that synthetic atomistic data, themselves obtained at
+            scale with an existing ML po- tential, constitute a useful
+            pre-training task for neural-network interatomic potential
+            models. Once pre-trained with a large synthetic dataset,
+            these models can be fine-tuned on a much smaller,
+            quantum-mechanical one, improving numerical accuracy and
+            stability in computa- tional practice. We demonstrate
+            feasibility for a series of equivariant graph-neural-network
+            potentials for carbon, and we carry out initial experiments
+            to test the limits of the approach.</p>
+            <p><img align="right" width="400" style="padding: 0 20px" src="imgs/synth-data-paper.svg"></p>
+            <h3
+            id="synthetic-data-enable-experiments-in-atomistic-machine-learning"><strong>Synthetic
+            data enable experiments in atomistic machine
+            learning</strong></h3>
+            <p><em><u>John L.A. Gardner</u>, Zoé Faure Beaulieu and
+            Volker L. Deringer</em></p>
+            <p>🔖<a
+            href="https://pubs.rsc.org/en/content/articlelanding/2023/dd/d2dd00137c">Paper</a>
+            — 📝<a href="https://arxiv.org/abs/2211.16443">Pre-print</a>
+            — 🤖<a
+            href="https://github.com/jla-gardner/synthetic-fine-tuning-experiments">Code</a>
+            — 💿<a
+            href="https://github.com/jla-gardner/carbon-data">Data</a></p>
+            <p>Machine-learning models are increasingly used to predict
+            properties of atoms in chemical systems. There have been
+            major advances in developing descriptors and regression
+            frameworks for this task, typically starting from
+            (relatively) small sets of quantum-mechanical reference
+            data. Larger datasets of this kind are becoming available,
+            but remain expensive to generate. Here we demonstrate the
+            use of a large dataset that we have “synthetically” labelled
+            with per-atom energies from an existing ML potential model.
+            The cheapness of this process, compared to the
+            quantum-mechanical ground truth, allows us to generate
+            millions of datapoints, in turn enabling rapid
+            experimentation with atomistic ML models from the small- to
+            the large-data regime. This approach allows us here to
+            compare regression frameworks in depth, and to explore
+            visualisation based on learned representations. We also show
+            that learning synthetic data labels can be a useful
+            pre-training task for subsequent fine-tuning on small
+            datasets. In the future, we expect that our open-sourced
+            dataset, and similar ones, will be useful in rapidly
+            exploring deep-learning models in the limit of abundant
+            chemical data.</p>
+            <p><img align="right" width="400" style="padding: 0 20px" src="imgs/cg-ZIFs.png"></p>
+            <h3
+            id="coarse-grained-versus-fully-atomistic-machine-learning-for-zeolitic-imidazolate-frameworks"><strong>Coarse-grained
+            versus fully atomistic machine learning for zeolitic
+            imidazolate frameworks</strong></h3>
+            <p><em>Zoé Faure Beaulieu, Thomas C. Nicholas, <u>John L. A.
+            Gardner</u>, Andrew L. Goodwin, Volker L. Deringer</em></p>
+            <p>🔖<a
+            href="https://pubs.rsc.org/en/content/articlelanding/2023/CC/d3cc02265j">Paper</a>
+            — 📝<a href="https://arxiv.org/abs/2305.05536">Pre-print</a>
+            — 🤖<a
+            href="https://github.com/ZoeFaureBeaulieu/cg-gprs">Code</a>
+            — 💿<a
+            href="https://github.com/tcnicholas/hZIF-data">Data</a></p>
+            <p>Zeolitic imidazolate frameworks are widely thought of as
+            being analogous to inorganic AB₂ phases. We test the
+            validity of this assumption by comparing simplified and
+            fully atomistic machine-learning models for local
+            environments in ZIFs. Our work addresses the central
+            question to what extent chemical information can be
+            “coarse-grained” in hybrid framework materials.</p>
+            <p><img align="right" width="400" style="padding: 0 20px" src="imgs/scaling-plot.png"></p>
+            <h3
+            id="how-to-validate-machine-learned-interatomic-potentials"><strong>How
+            to validate machine-learned interatomic
+            potentials</strong></h3>
+            <p><em>Joe. D. Morrow, <u>John L.A. Gardner</u> and Volker
+            L. Deringer</em></p>
+            <p>🔖<a href="https://doi.org/10.1063/5.0139611">Paper</a> —
+            📝<a href="https://arxiv.org/abs/2211.12484">Pre-print</a> —
+            🤖<a
+            href="https://github.com/MorrowChem/how-to-validate-potentials">Code</a></p>
+            <p>Machine learning (ML) approaches enable large-scale
+            atomistic simulations with near-quantum-mechanical accuracy.
+            With the growing availability of these methods there arises
+            a need for careful validation, particularly for physically
+            agnostic models - that is, for potentials which extract the
+            nature of atomic interactions from reference data. Here, we
+            review the basic principles behind ML potentials and their
+            validation for atomic-scale materials modeling. We discuss
+            best practice in defining error metrics based on numerical
+            performance as well as physically guided validation. We give
+            specific recommendations that we hope will be useful for the
+            wider community, including those researchers who intend to
+            use ML potentials for materials “off the shelf”.</p>
+            <p><img align="right" height="200" style="padding: 0 20px" src="imgs/2d-spect.gif"></p>
+            <h3
+            id="using-spectroscopy-to-probe-relaxation-decoherence-and-localization-of-photoexcited-states-in-π-conjugated-polymers"><strong>Using
+            spectroscopy to probe relaxation, decoherence, and
+            localization of photoexcited states in π-conjugated
+            polymers</strong></h3>
+            <p><em>William Barford, <u>John L.A. Gardner</u>, and
+            Jonathan R. Mannouch</em></p>
+            <p>🔖<a
+            href="https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b">Paper</a>
+            — 📋<a
+            href="https://ora.ox.ac.uk/objects/uuid:c0fbda1b-cd53-481a-87ec-5d3d7a76efb7/download_file?safe_filename=barford.pdf&amp;file_format=application%2Fpdf&amp;type_of_work=Conference+item">PDF</a></p>
+            <p>We use the coarse-grained Frenkel–Holstein model to
+            simulate the relaxation, decoherence, and localization of
+            photoexcited states in conformationally disordered
+            π-conjugated polymers. The dynamics are computed via
+            wave-packet propagation using matrix product states and the
+            time evolution block decimation method. The ultrafast (i.e.,
+            t &lt; 10 fs) coupling of an exciton to C–C bond vibrations
+            creates an exciton–polaron. The relatively short (ca. 10
+            monomers) exciton-phonon correlation length causes ultrafast
+            exciton-site decoherence, which is observable on
+            conformationally disordered chains as fluorescence
+            depolarization. Dissipative coupling to the environment
+            (modelled via quantum jumps) causes the localization of
+            quasi-extended exciton states (QEESs) onto local exciton
+            ground states (LEGSs, i.e., chromophores). This is
+            observable as lifetime broadening of the 0–0 transition (and
+            vibronic satellites) of the QEES in two-dimensional
+            electronic coherence spectroscopy. However, as this process
+            is incoherent, neither population increases of the LEGSs nor
+            coherences with LEGSs are observable.</p>
+            <h2 id="presentations">🎤 Presentations</h2>
+            <ul>
+            <li><a
+            href="https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf">Poster</a>
+            presented at the 2023 <a
+            href="https://www.neuripsmeetupcambridge.info">NeurIPs @
+            Cambridge meetup</a></li>
+            <li><a
+            href="https://drive.google.com/file/d/1VpN9N34vtPBvZ8NEbebjM02adPwKUtaH/view?usp=sharing">Talk
+            and slides</a> presented at the 2023 <a
+            href="https://simplaix-workshop2023.h-its.org">SIMPLAIX
+            Workshop</a> for “Machine Learning for Multiscale Molecular
+            Modeling”.</li>
+            <li><a href="">Poster</a> presented at the 2023 <a
+            href="https://sites.google.com/view/cecam-psik-2023/home">CECAM
+            PsiK Research Conference</a>.</li>
+            <li><a
+            href="https://github.com/jla-gardner/jla-gardner/blob/main/NeurIPs-Cambridge-Poster.pdf">Poster</a>
+            presented at the 2023 <a
+            href="https://www.neuripsmeetupcambridge.info">NeurIPs @
+            Cambridge meetup</a></li>
+            </ul>
+            <h2 id="code">🤖 Code</h2>
+            <p>I enjoy coding, both for my research and for fun. My
+            (current) favourite languages are Python and Julia, but I
+            also have professional experience with C, Java, JavaScript
+            and TypeScript.</p>
+            <p>As part of my DPhil, I have developed and open-sourced
+            the following <code>pip</code>-installable packages, both to
+            accelerate my own research and to hopefully help others
+            too:</p>
+            <h3 id="load-atoms"><code>load-atoms</code></h3>
+            <blockquote>
+            <p>“A package for loading atomistic databases. (Large Open
+            Access Datasets for ATOmistic Materials Science).”<br />
+            <a href="https://jla-gardner.github.io/load-atoms/">docs</a>
+            <span class="math inline">⋅</span> <a
+            href="https://github.com/jla-gardner/load-atoms">repo</a>
+            <span class="math inline">⋅</span> <a
+            href="https://pypi.org/project/load-atoms/">pypi</a></p>
+            </blockquote>
+            <h3 id="locache"><code>locache</code></h3>
+            <blockquote>
+            <p>“A single-file utility library for caching the results of
+            deterministic and pure function calls to disk”<br />
+            <a href="https://github.com/jla-gardner/locache">repo</a>
+            <span class="math inline">⋅</span> <a
+            href="https://pypi.org/project/locache/">pypi</a></p>
+            </blockquote>
+            <h3
+            id="digital-experiments"><code>digital-experiments</code></h3>
+            <blockquote>
+            <p>“A lightweight python library for keeping track of, and
+            optimizing, configuration and results for digital
+            experiments.”<br />
+            <a
+            href="https://jla-gardner.github.io/digital-experiments/">docs</a>
+            <span class="math inline">⋅</span> <a
+            href="https://github.com/jla-gardner/digital-experiments">repo</a>
+            <span class="math inline">⋅</span> <a
+            href="https://pypi.org/project/digital-experiments/">pypi</a></p>
+            </blockquote>
+            <h2 id="other-works">🎓 Other Works</h2>
+            <ul>
+            <li><p><strong>Applying Two Dimensional Spectroscopy to
+            Study the Dynamics of Photo-excited States in <span
+            class="math inline"><em>π</em></span>-Conjugated
+            Polymers</strong> - My MChem Masters Thesis - <a
+            href="https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf">Link</a></p></li>
+            <li><p><strong>Using Neural Network Interpretability Methods
+            to Understand Knowledge Distillation</strong> - My MSc
+            Thesis - <a
+            href="https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf">Link</a></p></li>
+            </ul>
+        </article>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const toc = document.getElementById('toc');
+                const headings = document.querySelectorAll('.markdown-body h2');
+                const tocList = document.createElement('ul');
+                const tocLinks = [];
+
+                headings.forEach(function(heading, index) {
+                    const link = document.createElement('a');
+                    link.textContent = heading.textContent;
+                    link.href = '#heading-' + index;
+                    
+                    heading.id = 'heading-' + index;
+                    
+                    const listItem = document.createElement('li');
+                    listItem.appendChild(link);
+                    
+                    tocList.appendChild(listItem);
+                    tocLinks.push(link);
+                });
+
+                toc.appendChild(tocList);
+
+                // Highlight active section
+                function highlightActiveSection() {
+                    const fromTop = window.scrollY + 100; // Offset to trigger slightly before the heading
+
+                    headings.forEach((heading, index) => {
+                        if (heading.offsetTop <= fromTop) {
+                            tocLinks.forEach(link => link.classList.remove('active'));
+                            tocLinks[index].classList.add('active');
+                        }
+                    });
+                }
+
+                window.addEventListener('scroll', highlightActiveSection);
+                highlightActiveSection(); // Initial call
+            });
+        </script>
     </body>
 </html>
