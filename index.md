@@ -38,6 +38,17 @@ After my undergrad, I then worked for 2 years as part of an [ML research group](
 
 ## 📖 Publications
 
+<img align="right" width="250" style="padding: 0 20px" src="imgs/nature-comms.png">
+
+### **Data as the next challenge in atomistic machine learning**
+
+C.B. Mahmoud, _<u>John L.A. Gardner</u>, V. Deringer_
+
+🔖[Comment](https://www.nature.com/articles/s43588-024-00636-1)
+
+As machine learning models are becoming mainstream tools for molecular and materials research, there is an urgent need to improve the nature, quality, and accessibility of atomistic data. In turn, there are opportunities for a new generation of generally applicable datasets and distillable models.
+
+
 <img align="right" width="400" style="padding: 0 20px" src="imgs/nnp-pre-train-source.svg">
 
 ### **Synthetic pre-training for neural-network interatomic potentials**
