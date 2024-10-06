@@ -36,7 +36,7 @@ params:
     subtitle: |
         I'm a DPhil student at the University of Oxford developing <br>
         ML methodologies for applications to materials science. <br> <br>
-        Previously, I've been a member of the AI for Science team at <br>
+        Recently, I've also been a member of the AI for Science team at <br>
         Microsoft, where I developed ML force-field models.
     imageUrl: "/me.png" 
     imageWidth: 200
