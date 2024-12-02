@@ -58,6 +58,8 @@ params:
       url: "https://twitter.com/jla_gardner"
     - name: linkedin
       url: "https://www.linkedin.com/in/jla-gardner/"
+    - name: bluesky
+      url: "https://bsky.app/profile/jla-gardner.bsky.social"
 
 
   math: true
