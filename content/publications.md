@@ -8,7 +8,7 @@ math: true
 ### **Data as the next challenge in atomistic machine learning**
 
 _C. Ben Mahmoud, <u>J. Gardner</u> and V. Deringer_ \
-Nature Communications 2024
+Nature Computational Science 2024
 
 
 
