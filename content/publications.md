@@ -5,12 +5,21 @@ math: true
 
 ## 📖 Publications
 
+### **An automated framework for exploring and learning potential-energy surfaces**
+
+_Y. Liu, J. Morrow, C. Ertural, N. Fragapane, <u>J. Gardner</u>, A. Naik, Y. Zhou, J. George, V Deringer_ \
+arXiv 2024 (in peer review)
+
+🔖[Pre-print](https://arxiv.org/abs/2412.16736)
+
+Machine learning has become ubiquitous in materials modelling and now routinely enables large-scale atomistic simulations with quantum-mechanical accuracy. However, developing machine-learned interatomic potentials requires high-quality training data, and the manual generation and curation of such data can be a major bottleneck. Here, we introduce an automated framework for the exploration and fitting of potential-energy surfaces, implemented in an openly available software package that we call autoplex (`automatic potential-landscape explorer'). We discuss design choices, particularly the interoperability with existing software architectures, and the ability for the end user to easily use the computational workflows provided. We show wide-ranging capability demonstrations: for the titanium-oxygen system, SiO2, crystalline and liquid water, as well as phase-change memory materials. More generally, our study illustrates how automation can speed up atomistic machine learning -- with a long-term vision of making it a genuine mainstream tool in physics, chemistry, and materials science.
+
+<br>
+
 ### **Data as the next challenge in atomistic machine learning**
 
 _C. Ben Mahmoud, <u>J. Gardner</u> and V. Deringer_ \
 Nature Computational Science 2024
-
-
 
 <img align="right" width="240" style="padding: 0 20px" src="/nature-comms.png">
 
