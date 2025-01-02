@@ -3,32 +3,7 @@ title: "Academic work"
 math: true
 ---
 
-## 📖 Publications
-
-### **An automated framework for exploring and learning potential-energy surfaces**
-
-_Y. Liu, J. Morrow, C. Ertural, N. Fragapane, <u>J. Gardner</u>, A. Naik, Y. Zhou, J. George, V Deringer_ \
-arXiv 2024 (in peer review)
-
-🔖[Pre-print](https://arxiv.org/abs/2412.16736)
-
-Machine learning has become ubiquitous in materials modelling and now routinely enables large-scale atomistic simulations with quantum-mechanical accuracy. However, developing machine-learned interatomic potentials requires high-quality training data, and the manual generation and curation of such data can be a major bottleneck. Here, we introduce an automated framework for the exploration and fitting of potential-energy surfaces, implemented in an openly available software package that we call autoplex (`automatic potential-landscape explorer'). We discuss design choices, particularly the interoperability with existing software architectures, and the ability for the end user to easily use the computational workflows provided. We show wide-ranging capability demonstrations: for the titanium-oxygen system, SiO2, crystalline and liquid water, as well as phase-change memory materials. More generally, our study illustrates how automation can speed up atomistic machine learning -- with a long-term vision of making it a genuine mainstream tool in physics, chemistry, and materials science.
-
-<br>
-
-### **Data as the next challenge in atomistic machine learning**
-
-_C. Ben Mahmoud, <u>J. Gardner</u> and V. Deringer_ \
-Nature Computational Science 2024
-
-<img align="right" width="240" style="padding: 0 20px" src="/nature-comms.png">
-
-🔖[Comment](https://www.nature.com/articles/s43588-024-00636-1)
-
-As machine learning models are becoming mainstream tools for molecular and materials research, there is an urgent need to improve the nature, quality, and accessibility of atomistic data. In turn, there are opportunities for a new generation of generally applicable datasets and distillable models.
-
-<br>
-
+## 🙋‍♂️ First Author Works:
 
 ### **Synthetic pre-training for neural-network interatomic potentials**
 
@@ -56,6 +31,37 @@ Journal of Chemical Physics 2023
 <img align="right" width="400" style="padding: 0 20px" src="/synth-data-paper.svg">
 
 Machine-learning models are increasingly used to predict properties of atoms in chemical systems. There have been major advances in developing descriptors and regression frameworks for this task, typically starting from (relatively) small sets of quantum-mechanical reference data. Larger datasets of this kind are becoming available, but remain expensive to generate. Here we demonstrate the use of a large dataset that we have “synthetically” labelled with per-atom energies from an existing ML potential model. The cheapness of this process, compared to the quantum-mechanical ground truth, allows us to generate millions of datapoints, in turn enabling rapid experimentation with atomistic ML models from the small- to the large-data regime. This approach allows us here to compare regression frameworks in depth, and to explore visualisation based on learned representations. We also show that learning synthetic data labels can be a useful pre-training task for subsequent fine-tuning on small datasets. In the future, we expect that our open-sourced dataset, and similar ones, will be useful in rapidly exploring deep-learning models in the limit of abundant chemical data.
+
+<br>
+
+## 📖 Other Publications:
+
+### **An automated framework for exploring and learning potential-energy surfaces**
+
+_Y. Liu, J. Morrow, C. Ertural, N. Fragapane, <u>J. Gardner</u>, A. Naik, Y. Zhou, J. George, V Deringer_ \
+arXiv 2024 (in peer review)
+
+🔖[Pre-print](https://arxiv.org/abs/2412.16736)
+
+Machine learning has become ubiquitous in materials modelling and now routinely enables large-scale atomistic simulations with quantum-mechanical accuracy. However, developing machine-learned interatomic potentials requires high-quality training data, and the manual generation and curation of such data can be a major bottleneck. Here, we introduce an automated framework for the exploration and fitting of potential-energy surfaces, implemented in an openly available software package that we call autoplex (`automatic potential-landscape explorer'). We discuss design choices, particularly the interoperability with existing software architectures, and the ability for the end user to easily use the computational workflows provided. We show wide-ranging capability demonstrations: for the titanium-oxygen system, SiO2, crystalline and liquid water, as well as phase-change memory materials. More generally, our study illustrates how automation can speed up atomistic machine learning -- with a long-term vision of making it a genuine mainstream tool in physics, chemistry, and materials science.
+
+<br>
+
+### **Data as the next challenge in atomistic machine learning**
+
+_C. Ben Mahmoud, <u>J. Gardner</u> and V. Deringer_ \
+Nature Computational Science 2024
+
+<img align="right" width="240" style="padding: 0 20px" src="/nature-comms.png">
+
+🔖[Comment](https://www.nature.com/articles/s43588-024-00636-1)
+
+As machine learning models are becoming mainstream tools for molecular and materials research, there is an urgent need to improve the nature, quality, and accessibility of atomistic data. In turn, there are opportunities for a new generation of generally applicable datasets and distillable models.
+
+<br>
+
+
+
 
 <br>
 
