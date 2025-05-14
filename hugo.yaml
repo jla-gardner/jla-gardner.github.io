@@ -29,16 +29,16 @@ params:
   ShowPostNavLinks: false
   ShowBreadCrumbs: false
   ShowToc: false
-  
+
   profileMode:
-    enabled: true 
+    enabled: true
     title: "John Gardner"
     subtitle: |
-        I'm a DPhil student at the University of Oxford developing <br>
-        ML methodologies for applications to materials science. <br> <br>
-        Recently, I've also been a member of the AI for Science team at <br>
-        Microsoft, where I developed ML force-field models.
-    imageUrl: "/me.png" 
+      I'm a DPhil student at the University of Oxford developing <br>
+      ML methodologies for applications to materials science. <br> <br>
+      Currently, I'm interning at Valence Labs, helping to improve MLFFs for drug discovery <br>
+      Previously, I've also been a member of the AI for Science team at Microsoft.
+    imageUrl: "/me.png"
     imageWidth: 200
     imageHeight: 200
     buttons:
@@ -61,11 +61,9 @@ params:
     - name: bluesky
       url: "https://bsky.app/profile/jla-gardner.bsky.social"
 
-
   math: true
 
 markup:
   goldmark:
     renderer:
       unsafe: true
-
