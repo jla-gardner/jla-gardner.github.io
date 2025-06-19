@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Gardner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Spectral+SC:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap"
+        rel="stylesheet">
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Spectral', serif;
+            font-weight: 300;
+            background: #fff;
+            color: #222;
+            overflow: hidden;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        h2 {
+            font-family: 'Spectral SC', serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: .2em;
+            margin-top: 1em;
+        }
+
+        b {
+            font-weight: 500;
+        }
+
+        h3 {
+            font-weight: 500;
+            margin-top: 0em;
+            margin-bottom: 0em;
+        }
+
+        p {
+            margin-bottom: 0.5em;
+            margin-top: 0em;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 24%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: right;
+            border: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .sidebar-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e0e0e0;
+            padding-right: 10px;
+            align-items: flex-end;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            padding: 2px 10px;
+            border-radius: 4px;
+            transition: color 0.4s;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            color: #222;
+            background: #f5f5f5;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            max-width: 50%;
+            margin: 0 auto;
+        }
+
+        .content-scroll {
+            height: 100vh;
+            width: 100%;
+            overflow-y: auto;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+            scrollbar-width: none;
+            /* Firefox */
+            -ms-overflow-style: none;
+            /* IE 10+ */
+        }
+
+        .content-scroll::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari, Opera */
+        }
+
+        .profile-img {
+            width: 162px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                display: none;
+                position: static;
+                height: auto;
+            }
+
+            .main-content {
+                max-width: min(100%, 500px);
+            }
+        }
+
+        .spacer {
+            height: 15vh;
+        }
+
+        .external-link {
+            font-family: 'Spectral SC', serif;
+            color: #222;
+            text-decoration: underline;
+            text-decoration-thickness: 0.03em;
+            text-underline-offset: 0.14em;
+        }
+
+        .link-icon {
+            height: 0.7em;
+            margin-left: 0.2em;
+        }
+
+        .indent {
+            margin-left: 2em;
+        }
+
+        .big-indent {
+            margin-left: 4em;
+        }
+
+        ul {
+            margin-top: 0em;
+            margin-bottom: 0em;
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-inner">
+            <nav class="nav" id="toc-list">
+                <!-- Table of contents will be populated by JavaScript -->
+            </nav>
+        </div>
+    </aside>
+    <main class="content-scroll">
+        <div class="main-content">
+
+            <div class="spacer"></div>
+            <h2 style="display: none;">about</h2>
+            <div
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%">
+                <img src="static/me.png" alt="Profile" class="profile-img">
+                <div>&nbsp;&nbsp;&nbsp; me! <sup style="font-size: 0.6em;">⤴</sup></div>
+                <br>
+            </div>
+            <div>
+                <p>
+                    Hi, I'm John, a <a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en"
+                        target="_blank" class="external-link">researcher<img src="static/google-scholar.png" alt="arrow"
+                            class="link-icon"></a> and <a href="https://github.com/jla-gardner" target="_blank"
+                        class="external-link">engineer<img src="static/github-mark.svg" class="link-icon"></a> with
+                    broad ML and scientific interests.
+                    I specialise in applying graph neural networks (GNNs) to systems of atoms, and in particular
+                    the development of machine-learned force fields (MLFFs).
+                </p>
+
+                <p>
+                    I'm currently interning at <a href="https://www.valencelabs.com" target="_blank"
+                        class="external-link">Valence Labs</a> in London.
+                    Previously, I was an ML Research Intern in Microsoft Research's <a
+                        href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/"
+                        target="_blank" class="external-link">AI for Science<img src="static/msft.webp"
+                            class="link-icon"></a> team in
+                    Amsterdam, where I investigated multi-fidelity training for MLFFs.
+                </p>
+                <p>
+                    During my PhD (2021-2026), supervised by <a href="https://www.chem.ox.ac.uk/people/volker-deringer"
+                        target="_blank" class="external-link">Prof. Volker Deringer<img src="static/person.png"
+                            class="link-icon"></a> at the University of Oxford,
+                    my research has focused on using synthetic data to pre-/train MLFFs, and to use this approach to
+                    distill
+                    foundation models for targeted domains.
+                    I've also developed a new, open-source framework for training MLFFs: <a
+                        href="https://jla-gardner.github.io/graph-pes/" target="_blank"
+                        class="external-link">graph-pes<img src="static/github-mark.svg" class="link-icon"></a>
+                </p>
+
+                <p>
+                    You can find me on <a href="https://www.linkedin.com/in/john-la-gardner/" target="_blank"
+                        class="external-link">LinkedIn<img src="static/linkedin.png" class="link-icon"></a>, <a
+                        href="https://x.com/jla_gardner" target="_blank" class="external-link">X / Twitter<img
+                            src="static/twitter.svg" class="link-icon"></a>,
+                    <a href="https://github.com/jla-gardner" target="_blank" class="external-link">GitHub<img
+                            src="static/github-mark.svg" class="link-icon"></a>, and <a
+                        href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en" target="_blank"
+                        class="external-link">Scholar<img src="static/google-scholar.png" class="link-icon"></a>.
+                </p>
+
+
+            </div>
+
+            <h2>Code</h2>
+            <p>
+                I have extensive professional experience developing software in Python (coupled with PyTorch, numpy
+                etc.),
+                Java and
+                C++. I am a big proponent
+                of
+                open science,
+                and ensure that all code and data supporting my research is freely available on GitHub.
+            </p>
+            <p>
+                Packages that I have written include:
+            <ul>
+                <li>
+                    <a href="https://github.com/jla-gardner/graph-pes" target="_blank"
+                        class="external-link">graph-pes<img src="static/github-mark.svg" class="link-icon"></a> : a
+                    framework for defining, training and using graph-based models of the potential energy surface (i.e.
+                    MLFFs). Features I'm especially proud of include distributed training, a pair-style for <a
+                        href="https://lammps.sandia.gov/" target="_blank" class="external-link">LAMMPS</a>, fine-tuning
+                    capabilities for many
+                    <a href="https://jla-gardner.github.io/graph-pes/quickstart/fine-tuning.html" target="_blank"
+                        class="external-link">foundation models</a>,
+                    and independent re-implementations of many popular MLFF architectures, such as <a
+                        href="https://jla-gardner.github.io/graph-pes/models/many-body/mace.html"
+                        class="external-link">MACE</a>,
+                    <a href="https://jla-gardner.github.io/graph-pes/models/many-body/tensornet.html"
+                        class="external-link">TensorNet</a>,
+                    <a href="https://jla-gardner.github.io/graph-pes/models/many-body/nequip.html"
+                        class="external-link">NequIP</a>, and
+                    <a href="https://jla-gardner.github.io/graph-pes/models/many-body/painn.html"
+                        class="external-link">PaiNN</a>.
+                </li>
+                <li>
+                    <a href="https://github.com/jla-gardner/load-atoms" target="_blank"
+                        class="external-link">load-atoms<img src="static/github-mark.svg" class="link-icon"></a> : a
+                    package for downloading, inspecting and manipulating large datasets of atomic structures in a
+                    vectorised and efficient manner.
+                </li>
+                <li>
+                    <a href="https://github.com/jla-gardner/augment-atoms/" target="_blank"
+                        class="external-link">augment-atoms<img src="static/github-mark.svg" class="link-icon"></a> :
+                    a tool for augmenting datasets of atomic configurations via a model-driven, GPU-accelerated,
+                    rattle-relax-repeat procedure.
+
+                </li>
+            </ul>
+            </p>
+            <p>
+                Aside from code with an obvious ML research focus, I also enjoy playing around with code for fun.
+                Examples
+                include:
+            <ul>
+                <li>
+                    <a href="https://jla-gardner.github.io/digital-experiments/index.html" target="_blank"
+                        class="external-link">digital-experiments<img src="static/github-mark.svg"
+                            class="link-icon"></a> : a lightweight wrapper to keep track of
+                    input, output, code and metadata for digital experiments.
+                </li>
+                <li>
+                    <a href="https://github.com/jla-gardner/data2objects" target="_blank"
+                        class="external-link">data2objects<img src="static/github-mark.svg" class="link-icon"></a> :
+                    a language and parser
+                    to configure arbitrary python objects from yaml files.
+                </li>
+                <li>
+                    <a href="https://github.com/jla-gardner/locache" target="_blank" class="external-link">locache<img
+                            src="static/github-mark.svg" class="link-icon"></a> :
+                    a single-file, 0-dependency utility package for caching the results of deterministic and pure
+                    function
+                    calls to disk
+                </li>
+                <li>
+                    this webpage!
+                </li>
+            </ul>
+            </p>
+
+
+            <h2>Publications</h2>
+            <p>
+                Below, I (try to) group my publications into common themes:
+            </p>
+            <h3>Multi-fidelity training</h3>
+            <p>
+                The research I undertook while interning at Microsoft Research, AI for Science.
+                We performed a rigorous set of experiments to better understand the mechanisms by
+                which popular multi-fidelity training methods (pre-train/fine-tune and multi-head)
+                lead to improved model performance.
+                Among many findings, we discovered that models learn fidelity specific internal
+                representations: while these are somewhat transferable to other fidelities, care must be taken
+                to ensure that this does not adversely affect model performance.
+            </p>
+            <div class="big-indent">
+                <b>Understanding multi-fidelity training of machine-learned force-fields</b>
+                <div class="indent">
+                    <p>
+                        J. Gardner, H. Schulz, J. Helie, L. Sun, G. Simm
+                        <br>
+                        <i>arXiv</i> 2025
+                        <br>
+                        <a href="https://arxiv.org/abs/2506.14963" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>
+                    </p>
+
+                </div>
+            </div>
+            <h3>Synthetic data</h3>
+            <p>
+                The main thrust of my PhD research to date: in this trio of papers, I show that (i) synthetic data
+                are
+                useful
+                in
+                atomistic ML, (ii) pre-training on synthetic data can lead to more accurate and robust MLFFs,
+                and
+                (iii) synthetic data can be used to distill foundation models for targeted domains in an
+                architecture-agnostic manner.
+            </p>
+
+            <div class="big-indent">
+                <b>Synthetic data enable experiments in atomistic machine learning</b>
+                <div class="indent">
+                    <p>
+                        J. Gardner, Z. Faure Beaulieu and V. Deringer
+                        <br>
+                        <i>Digital Discovery</i> 2023
+                        <br>
+                        <a href="https://pubs.rsc.org/en/content/articlelanding/2023/dd/d2dd00137c" target="_blank"
+                            class="external-link">Paper<img src="static/paper.png" class="link-icon"></a>,
+                        <a href="https://arxiv.org/abs/2211.16443" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>,
+                        and
+                        <a href="https://github.com/jla-gardner/synthetic-fine-tuning-experiments" target="_blank"
+                            class="external-link">Code<img src="static/github-mark.svg" class="link-icon"></a>
+                    </p>
+                </div>
+                <b>Synthetic pre-training for neural-network interatomic potentials</b>
+                <div class="indent">
+                    <p>
+                        J. Gardner, K. Baker and V. Deringer
+                        <br>
+                        <i>Machine Learning: Science and Technology</i> 2024
+                        <br>
+                        <a href="https://iopscience.iop.org/article/10.1088/2632-2153/ad1626" target="_blank"
+                            class="external-link">Paper<img src="static/paper.png" class="link-icon"></a>,
+                        <a href="https://arxiv.org/abs/2307.15714" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>,
+                        and
+                        <a href="https://github.com/jla-gardner/nnp-pre-training" target="_blank"
+                            class="external-link">Code<img src="static/github-mark.svg" class="link-icon"></a>
+                    </p>
+                </div>
+                <b>Distillation of atomistic foundation models across architectures and chemical domains</b>
+                <div class="indent">
+                    <p>
+                        J. Gardner, D. Thomas du Toit, C. Ben Mahmoud, Z. Faure Beaulieu, V. Juraskova, L. Rosset,
+                        F.
+                        Duarte, F. Martelli, C. Pickard and V. Deringer
+                        <br>
+                        <i>arXiv</i> 2025
+                        <br>
+                        <a href="https://arxiv.org/abs/2506.10956" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>,
+                        and
+                        <a href="https://github.com/jla-gardner/augment-atoms/tree/main" target="_blank"
+                            class="external-link">Code<img src="static/github-mark.svg" class="link-icon"></a>
+                    </p>
+                </div>
+            </div>
+
+            <h3>MLFF validation</h3>
+            We presented early work showing how important validation-beyond-error-metrics is, and showcase several
+            extended validation methods.
+            <div class="big-indent">
+                <b>How to validate machine-learned interatomic potentials</b>
+                <div class="indent">
+                    <p>
+                        J. Morrow, J. Gardner and V. Deringer
+                        <br>
+                        <i>Journal of Chemical Physics</i> 2023
+                        <br>
+                        <a href="https://doi.org/10.1063/5.0139611" target="_blank" class="external-link">Paper<img
+                                src="static/paper.png" class="link-icon"></a>,
+                        <a href="https://arxiv.org/abs/2211.12484" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>,
+                        and
+                        <a href="https://github.com/MorrowChem/how-to-validate-potentials" target="_blank"
+                            class="external-link">Code<img src="static/github-mark.svg" class="link-icon"></a>
+                    </p>
+                </div>
+            </div>
+
+            <h3>The importance of data</h3>
+            <p> In these two papers, we show how important the data you train your MLFFs on are, and present a new
+                package, <a href="https://github.com/autoatml/autoplex" target="_blank"
+                    class="external-link">autoplex<img src="static/github-mark.svg" class="link-icon"></a>, for
+                automatically creating high-quality datasets via random structure searching (RSS).</p>
+            <div class="big-indent">
+                <b>Data as the next challenge in atomistic machine learning</b>
+                <div class="indent">
+                    <p>
+                        C. Ben Mahmoud, J. Gardner and V. Deringer
+                        <br>
+                        <i>Nature Computational Science</i> 2024
+                        <br>
+                        <a href="https://www.nature.com/articles/s43588-024-00636-1" target="_blank"
+                            class="external-link">Paper<img src="static/paper.png" class="link-icon"></a>
+                    </p>
+                </div>
+                <b>An automated framework for exploring and learning potential-energy surfaces</b>
+                <div class="indent">
+                    <p>
+                        Y. Liu, J. Morrow, C. Ertural, N. Fragapane, J. Gardner, A. Naik, Y. Zhou, J. George and V
+                        Deringer
+                        <br>
+                        <i>arXiv</i> 2024
+                        <br>
+                        <a href="https://arxiv.org/abs/2412.16736" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>
+                    </p>
+                </div>
+            </div>
+
+            <h3>Miscellaneous</h3>
+            A few other works that don't fit into such an obvious theme.
+            <div class="big-indent">
+                <b>Assessing zero-shot generalisation behaviour in graph-neural-network interatomic potentials</b>
+                <div class="indent">
+                    <p>
+                        C. Ben Mahmoud, Z. El-Machachi, K. A. Gierczak, J. Gardner and V. Deringer
+                        <br>
+                        <i>arXiv</i> 2025
+                        <br>
+                        <a href="https://arxiv.org/abs/2502.21317" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>
+                    </p>
+                </div>
+                <b>Coarse-grained versus fully atomistic machine learning for zeolitic imidazolate frameworks</b>
+                <div class="indent">
+                    <p>
+                        Z. Faure Beaulieu, T. Nicholas, <u></u>J. Gardner</u>, A. Goodwin and V. Deringer
+                        <br>
+                        <i>Chemical Communications</i> 2023
+                        <br>
+                        <a href="https://pubs.rsc.org/en/content/articlelanding/2023/CC/d3cc02265j" target="_blank"
+                            class="external-link">Paper<img src="static/paper.png" class="link-icon"></a>, and
+                        <a href="https://arxiv.org/abs/2305.05536" target="_blank" class="external-link">Pre-print<img
+                                src="static/arxiv.png" class="link-icon"></a>
+                    </p>
+                </div>
+                <b>Using spectroscopy to probe relaxation, decoherence, and localization of photoexcited states in
+                    π-conjugated polymers</b>
+                <div class="indent">
+                    <p>
+                        W. Barford, J. Gardner, and J. R. Mannouch
+                        <br>
+                        <i>Faraday Discussions</i> 2020
+                        <br>
+                        <a href="https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b" target="_blank"
+                            class="external-link">Paper<img src="static/paper.png" class="link-icon"></a>
+                    </p>
+                </div>
+            </div>
+
+            <h2>Experience</h2>
+            In reverse chronological order, I have worked at:
+            <ul>
+                <li>
+                    <a href="https://www.valencelabs.com" target="_blank" class="external-link">Valence Labs</a>
+                    (2025)
+                    as an ML Research Intern under <a href="https://scholar.google.ca/citations?user=JcC0zYQAAAAJ"
+                        target="_blank" class="external-link">Prudencio Tossou<img src="static/person.png"
+                            class="link-icon"></a>.
+                </li>
+                <li>
+                    <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/"
+                        target="_blank" class="external-link">Microsoft research<img src="static/msft.webp"
+                            class="link-icon"></a>
+                    </a> (2024) as an ML Research Intern under <a href="https://www.gncs.me" target="_blank"
+                        class="external-link">Gregor Simm<img src="static/person.png" class="link-icon"></a>.
+                    <br>
+                    <div class="indent">
+                        My research was focused on the multi-fidelity training of MLFFs.
+                    </div>
+                </li>
+                <li>
+                    <a href="https://syvl.earth" target="_blank" class="external-link">Syvl.earth</a> (2023-2024) as
+                    an
+                    ML Specialist Consultant.
+                    <br>
+                    <div class="indent">
+                        My project involved creating ML models to develop baseline measurements of
+                        farmland health, and changes therein due to climate change
+                    </div>
+                </li>
+                <li>
+                    <a href="https://www.ocadogroup.com" target="_blank" class="external-link">Ocado Technology</a>
+                    (2019-2021)
+                    as a Software and ML Engineer.
+                    <br>
+                    <div class="indent">
+                        Among other responsibilities, I developed real-time coordination and
+                        control systems for robotic swarms, trained computer vision models for autonomous motion
+                        planning,
+                        and used RL to optimise automated warehouse throughput and energy efficiency
+                    </div>
+                </li>
+                <li>
+                    <a href="https://tpp-uk.com" target="_blank" class="external-link">The Phoenix Partnership</a>
+                    (2018) as an ML Summer Intern.
+                    <br>
+                    <div class="indent">
+                        My project involved developing NLP models to pre-emptively detect ovarian cancer from
+                        doctors'
+                        notes
+                    </div>
+                </li>
+            </ul>
+
+            <h2>Education</h2>
+            <p>
+                From 2015-2019, I studied for a Masters in Chemistry at the University of Oxford, receiving First
+                Class
+                Honours, and placing 4/180 overall in the year.
+                For my Part II year, I was supervised by <a href="https://www.chem.ox.ac.uk/people/william-barford"
+                    target="_blank" class="external-link">Prof. William Barford<img src="static/person.png"
+                        class="link-icon"></a>, and produced a thesis entitled:
+                <br>
+            <div class="indent">
+                <a href="https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf" target="_blank"
+                    class="external-link">Using spectroscopy to probe relaxation, decoherence, and localization of
+                    photoexcited states in π-conjugated polymers</a>.
+            </div>
+            </p>
+            <p>
+                From 2020-2022, I studied for a Masters in Computer Science at the University of York, receiving a
+                Distinction.
+                My thesis was entitled:
+            <div class="indent">
+                <a href="https://github.com/jla-gardner/jla-gardner/blob/main/MSc-Thesis.pdf" target="_blank"
+                    class="external-link">Using interpretability methods to understand knowledge- and
+                    self-distillation
+                    processes in neural network training</a>.
+            </div>
+            </p>
+            <p>
+                Since 2021, I have been studying for a PhD in ML for Chemistry at the University of Oxford,
+                supervised
+                by <a href="https://www.chem.ox.ac.uk/people/volker-deringer" target="_blank"
+                    class="external-link">Prof. Volker Deringer<img src="static/person.png" class="link-icon"></a>.
+                I intend to graduate in 2026.
+            </p>
+            <p>
+                During my education, I have been awarded the following prizes:
+            <ul>
+                <li>
+                    First place, Oxford Quant Challenge 2023, G-Research Hackathon
+                </li>
+                <li>
+                    The EPA Cephalosporin Scholarship, Linacre College (2021-2025)
+                </li>
+                <li>
+                    Runner-up prize for Physical and Theoretical Masters' theses, Department of Chemistry (2019)
+                </li>
+                <li>
+                    The Downs Prize, Jesus College (2018)
+                </li>
+                <li>
+                    The Gibbs Prize, University of Oxford (2018)
+                </li>
+                <li>
+                    Open Scholarship, Jesus College (2016-2019)
+                </li>
+                <li>
+                    The Downs Prize, Jesus College (2018)
+                </li>
+                <li>
+                    The Woodward Prize for Chemistry, Jesus College (4x: 2015-2019)
+                </li>
+            </ul>
+            </p>
+
+            <h2>Hobbies</h2>
+            <p>
+                In my spare time, I'm a <a href="https://www.goodreads.com/user/show/28262530-john" target="_blank"
+                    class="external-link">voracious reader<img src="static/goodreads.png" class="link-icon"></a>,
+                particularly of science fiction. Some of my favourite books
+                include <a href="https://en.wikipedia.org/wiki/The_Metamorphosis_of_Prime_Intellect" target="_blank"
+                    class="external-link">The Metamorphosis of Prime Intellect<img class="link-icon"
+                        src="static/wikipedia.png"></a> and <a href="https://hpmor.com" target="_blank"
+                    class="external-link">Harry Potter and the Methods of Rationality</a><img src="static/snitch.png"
+                    class="link-icon"></a>.
+
+                I'm also partial to literature from the mid 1800s, such as <a
+                    href="https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo" target="_blank"
+                    class="external-link">The Count of Monte Cristo<img src="static/wikipedia.png"
+                        class="link-icon"></a>, and
+                <a href="https://en.wikipedia.org/wiki/Crime_and_Punishment" target="_blank" class="external-link">Crime
+                    and Punishment<img src="static/wikipedia.png" class="link-icon"></a>.
+                Aside from reading books, I also frequent several blogs and message boards, including <a
+                    href="https://www.lesswrong.com/users/jla-gardner" target="_blank" class="external-link">Less
+                    Wrong<img src="static/lesswrong.ico" class="link-icon"></a>, and (as should be obvious from
+                the
+                style of this site) <a href="https://www.gwern.net/" target="_blank" class="external-link">gwern.net<img
+                        src="static/gwern.webp" class="link-icon"></a>.
+            </p>
+            <p>
+                When I'm not reading or working, I can be found outside running, cycling, swimming, hiking, or (as of
+                very recently) bouldering.
+            </p>
+
+            <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%;">
+                <img src="static/bike1.png" alt="Bike" class="hobby-img"
+                    style="width: 25%; margin: 3% 1%; border-radius: 13px;">
+                <img src="static/bike2.png" alt="Bike" class="hobby-img"
+                    style="width: 25%; margin: 3% 1%; border-radius: 13px;">
+                <img src="static/hike.png" alt="Hiking" class="hobby-img"
+                    style="width: 25%; margin: 3% 1%; border-radius: 13px;">
+            </div>
+
+
+            <div class="spacer"></div>
+            <div class="spacer"></div>
+        </div>
+    </main>
+    <script>
+        // Table of contents nav
+        const tocList = document.getElementById('toc-list');
+
+        // Find all h2 elements and create navigation
+        const headers = document.querySelectorAll('h2');
+        headers.forEach(header => {
+            const a = document.createElement('a');
+            a.textContent = header.textContent.toLowerCase();
+            // Create a unique ID for each section if it doesn't have one
+            if (!header.id) {
+                header.id = header.textContent.toLowerCase().replace(/\s+/g, '-');
+            }
+            a.href = `#${header.id}`;
+            tocList.appendChild(a);
+        });
+
+        // Highlight active nav link on scroll
+        const navLinks = tocList.querySelectorAll('a');
+        const contentScroll = document.querySelector('.content-scroll');
+
+        function updateActiveSection() {
+            let index = 0;
+            const viewportOffset = window.innerHeight / 6 + 1;
+            headers.forEach((header, i) => {
+                if (contentScroll.scrollTop + viewportOffset >= header.offsetTop) {
+                    index = i;
+                }
+            });
+            navLinks.forEach(link => link.classList.remove('active'));
+            navLinks[index].classList.add('active');
+        }
+        contentScroll.addEventListener('scroll', updateActiveSection);
+        updateActiveSection();
+
+        // Smooth scroll
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    const viewportHeight = window.innerHeight;
+                    const targetPosition = target.offsetTop - (viewportHeight / 6);
+                    contentScroll.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
