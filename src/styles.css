@@ -155,14 +155,16 @@ body {
 /* Hero / Profile Header */
 .hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
-  margin-bottom: 2rem;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
 }
 
 .avatar {
-  width: 112px;
-  height: 112px;
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -193,6 +195,7 @@ h1 {
 .social-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.35rem 0.9rem;
   font-size: 0.92rem;
 }
@@ -621,16 +624,6 @@ a:hover .link-icon {
 @media (max-width: 580px) {
   body {
     font-size: 1.05rem;
-  }
-
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    gap: 1rem;
-  }
-
-  .social-links {
-    justify-content: center;
   }
 
   .entry {

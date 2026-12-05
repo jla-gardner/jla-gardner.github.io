@@ -171,14 +171,16 @@ body {
 /* Hero / Profile Header */
 .hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
-  margin-bottom: 2rem;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
 }
 
 .avatar {
-  width: 112px;
-  height: 112px;
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -209,6 +211,7 @@ h1 {
 .social-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.35rem 0.9rem;
   font-size: 0.92rem;
 }
@@ -639,16 +642,6 @@ a:hover .link-icon {
     font-size: 1.05rem;
   }
 
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    gap: 1rem;
-  }
-
-  .social-links {
-    justify-content: center;
-  }
-
   .entry {
     grid-template-columns: 1fr;
     gap: 0.1rem;
@@ -1053,7 +1046,7 @@ a:hover .link-icon {
       </section>
       <section id="hobbies">
         <h2>Hobbies<a class="section-anchor" href="#hobbies" aria-label="Link to Hobbies">§</a></h2>
-        <div class="prose"><p>In my spare time, I&rsquo;m a <a href="https://www.goodreads.com/user/show/28262530-john" target="_blank" rel="noopener noreferrer" class="ext-link">voracious <span class="nowrap">reader<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>, particularly of science fiction. Some of my favourite books include <a href="https://en.wikipedia.org/wiki/The_Metamorphosis_of_Prime_Intellect" target="_blank" rel="noopener noreferrer" class="ext-link">The Metamorphosis of Prime <span class="nowrap">Intellect<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://hpmor.com" target="_blank" rel="noopener noreferrer" class="ext-link">Harry Potter and the Methods of <span class="nowrap">Rationality<svg class="link-icon" aria-hidden="true"><use href="#icon-snitch"/></svg></span></a>. I&rsquo;m also partial to mid-1800s literature, such as <a href="https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo" target="_blank" rel="noopener noreferrer" class="ext-link">The Count of Monte <span class="nowrap">Cristo<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://en.wikipedia.org/wiki/Crime_and_Punishment" target="_blank" rel="noopener noreferrer" class="ext-link">Crime and <span class="nowrap">Punishment<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>. Beyond books, I frequent several blogs and forums, including <a href="https://www.lesswrong.com/users/jla-gardner" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">LessWrong<svg class="link-icon" aria-hidden="true"><use href="#icon-lesswrong"/></svg></span></a> and (as the typography of this site may suggest) <a href="https://www.gwern.net/" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">gwern.net<svg class="link-icon" aria-hidden="true"><use href="#icon-gwern"/></svg></span></a>.</p>
+        <div class="prose"><p>In my spare time, I&rsquo;m a <a href="https://www.goodreads.com/user/show/28262530-john" target="_blank" rel="noopener noreferrer" class="ext-link">voracious <span class="nowrap">reader<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>, particularly of science fiction. Some of my favourite books include <a href="https://en.wikipedia.org/wiki/The_Metamorphosis_of_Prime_Intellect" target="_blank" rel="noopener noreferrer" class="ext-link">The Metamorphosis of Prime <span class="nowrap">Intellect<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://hpmor.com" target="_blank" rel="noopener noreferrer" class="ext-link">Harry Potter and the Methods of <span class="nowrap">Rationality<svg class="link-icon" aria-hidden="true"><use href="#icon-snitch"/></svg></span></a>. I&rsquo;m also partial to mid-1800s literature, such as <a href="https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo" target="_blank" rel="noopener noreferrer" class="ext-link">The Count of Monte <span class="nowrap">Cristo<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://en.wikipedia.org/wiki/Crime_and_Punishment" target="_blank" rel="noopener noreferrer" class="ext-link">Crime and <span class="nowrap">Punishment<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>. Beyond books, I frequent several blogs and forums, including <a href="https://www.lesswrong.com/users/jla-gardner" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">LessWrong<svg class="link-icon" aria-hidden="true"><use href="#icon-lesswrong"/></svg></span></a> and <a href="https://www.gwern.net/" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">gwern.net<svg class="link-icon" aria-hidden="true"><use href="#icon-gwern"/></svg></span></a>.</p>
 <p>When I&rsquo;m not reading or working, I can be found outside running, cycling, swimming, hiking, or bouldering.</p></div>
         <div class="photo-grid">
           <img src="static/bike1.webp" alt="Cycling outdoors" width="512" height="512" loading="lazy" decoding="async"><img src="static/bike2.webp" alt="Cycling on a scenic road" width="512" height="512" loading="lazy" decoding="async"><img src="static/hike.webp" alt="Hiking in the mountains" width="512" height="512" loading="lazy" decoding="async">
