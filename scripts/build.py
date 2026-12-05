@@ -49,6 +49,23 @@ SVG_SPRITE = """<svg xmlns="http://www.w3.org/2000/svg" style="display:none" ari
   <symbol id="icon-microsoft" viewBox="0 0 16 16" fill="currentColor">
     <path d="M1.5 1.5h6v6h-6v-6Zm7 0h6v6h-6v-6Zm-7 7h6v6h-6v-6Zm7 0h6v6h-6v-6Z"/>
   </symbol>
+  <symbol id="icon-molecule" viewBox="0 0 16 16">
+    <g stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+      <line x1="8" y1="8.2" x2="7.2" y2="2.3"/>
+      <line x1="8" y1="8.2" x2="2.6" y2="11.9"/>
+      <line x1="8" y1="8.2" x2="13.4" y2="11.2"/>
+    </g>
+    <circle cx="8" cy="8.2" r="2.65" fill="currentColor"/>
+    <circle cx="7.2" cy="2.3" r="1.9" fill="currentColor"/>
+    <circle cx="2.6" cy="11.9" r="2.05" fill="currentColor"/>
+    <circle cx="13.4" cy="11.2" r="2.15" fill="currentColor"/>
+    <g fill="var(--bg)" opacity="0.62">
+      <circle cx="7.1" cy="7.3" r="0.72"/>
+      <circle cx="6.55" cy="1.7" r="0.5"/>
+      <circle cx="1.95" cy="11.25" r="0.55"/>
+      <circle cx="12.7" cy="10.5" r="0.58"/>
+    </g>
+  </symbol>
   <symbol id="icon-valence" viewBox="0 0 16 16" fill="currentColor">
     <circle cx="8" cy="1.8" r="1.05"/><circle cx="10.7" cy="3.35" r="1.05"/><circle cx="13.4" cy="4.9" r="1.05"/>
     <circle cx="13.4" cy="8" r="1.05"/><circle cx="13.4" cy="11.1" r="1.05"/><circle cx="10.7" cy="12.65" r="1.05"/>
@@ -121,6 +138,8 @@ def infer_icon(url: str, label: str = "") -> str | None:
         return "linkedin"
     if host in {"x.com", "twitter.com"} or host.endswith(".x.com"):
         return "x"
+    if "small-molecules" in url.lower():
+        return "molecule"
     if "microsoft.com" in host:
         return "microsoft"
     if "valencelabs.com" in host:
@@ -138,7 +157,7 @@ def infer_icon(url: str, label: str = "") -> str | None:
     if "tpp-uk.com" in host:
         return "tpp"
     if "arxiv.org" in host:
-        return "arxiv"
+        return "arxiv" if lower_label == "pre-print" else "paper"
     if "chem.ox.ac.uk/people" in url.lower() or "gncs.me" in host:
         return "person"
     if "goodreads.com" in host or "wikipedia.org" in host:
@@ -246,10 +265,15 @@ def render_hero(site: dict) -> str:
       </header>"""
 
 
-def render_about(site: dict, about_md: str) -> str:
+def render_about(site: dict, about_md: str, next_section_id: str) -> str:
     return f"""<section id="about">
         {render_hero(site)}
         <div class="prose">{md_block(about_md)}</div>
+        <a class="scroll-cue" href="#{html.escape(next_section_id, quote=True)}" aria-label="Scroll to {html.escape(next_section_id)}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </a>
       </section>"""
 
 
@@ -307,9 +331,12 @@ def render_publications(pubs: dict) -> str:
           </ul>
         </div>"""
         )
+    intro_html = (
+        f'<div class="prose">{md_block(pubs["intro"])}</div>' if pubs.get("intro") else ""
+    )
     return f"""<section id="publications">
         {section_heading("publications", "Publications")}
-        <div class="prose">{md_block(pubs["intro"])}</div>
+        {intro_html}
         {"".join(themes_html)}
       </section>"""
 
@@ -417,11 +444,11 @@ def build() -> None:
     hobbies_md = (CONTENT / "hobbies.md").read_text(encoding="utf-8")
 
     sections = [
-        ("about", "about", render_about(site, about_md)),
-        ("code", "code", render_code(code)),
-        ("publications", "publications", render_publications(pubs)),
+        ("about", "about", render_about(site, about_md, "experience")),
         ("experience", "experience", render_experience(exp)),
+        ("publications", "publications", render_publications(pubs)),
         ("education", "education", render_education(edu)),
+        ("code", "code", render_code(code)),
         ("hobbies", "hobbies", render_hobbies(hobbies_md, site["hobbies_gallery"])),
     ]
 

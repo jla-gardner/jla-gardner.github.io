@@ -30,7 +30,7 @@
   --shadow-subtle: 0 1px 3px rgba(28, 28, 26, 0.06);
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
   --font-sc: "Spectral SC", "Spectral", Georgia, serif;
-  --measure: 64ch;
+  --measure: 72ch;
   --sidebar-width: 11.5rem;
   --radius: 6px;
 }
@@ -110,7 +110,7 @@ body {
   display: grid;
   grid-template-columns: minmax(var(--sidebar-width), 1fr) minmax(0, var(--measure)) 1fr;
   gap: 0 3rem;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 2rem;
   align-items: start;
@@ -128,6 +128,17 @@ body {
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
+}
+
+.nav-ready .sidebar,
+.nav-ready .mobile-bar {
+  transition: opacity 0.28s ease;
+}
+
+.at-top .sidebar:not(:focus-within),
+.at-top .mobile-bar:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .toc {
@@ -165,7 +176,51 @@ body {
 .main-content {
   grid-column: 2;
   min-width: 0;
-  padding: 4.5rem 0 6rem;
+  padding: 0 0 6rem;
+}
+
+/* Full-viewport centered landing section */
+#about {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 0 4.5rem;
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 0;
+}
+
+#about .prose {
+  text-align: center;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--text-faint);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  color: var(--text);
+  background-color: var(--accent-bg);
+  transform: translateX(-50%) translateY(2px);
+}
+
+.scroll-cue svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 /* Hero / Profile Header */
@@ -372,6 +427,10 @@ a:hover .link-icon {
 }
 
 /* Publications */
+h2 + .pub-theme h3 {
+  margin-top: 1.15rem;
+}
+
 .pub-theme + .pub-theme {
   margin-top: 2rem;
 }
@@ -380,6 +439,10 @@ a:hover .link-icon {
   color: var(--text-muted);
   font-size: 1.02rem;
   margin-bottom: 0.9rem;
+}
+
+.pub-theme h3 + .pub-list {
+  margin-top: 0.75rem;
 }
 
 .pub-list {
@@ -577,8 +640,10 @@ a:hover .link-icon {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 20;
     width: 100%;
     max-width: 100%;
@@ -625,7 +690,13 @@ a:hover .link-icon {
   }
 
   .main-content {
-    padding: 2.25rem 0 4rem;
+    padding: 0 0 4rem;
+  }
+
+  #about {
+    min-height: 100svh;
+    padding: 2.5rem 0 4rem;
+    scroll-margin-top: 0;
   }
 
   .sidebar {
@@ -655,8 +726,14 @@ a:hover .link-icon {
 @media print {
   .sidebar,
   .mobile-bar,
-  .section-anchor {
+  .section-anchor,
+  .scroll-cue {
     display: none !important;
+  }
+
+  #about {
+    min-height: auto;
+    padding: 0;
   }
 
   .page-shell {
@@ -672,6 +749,7 @@ a:hover .link-icon {
   }
 }
   </style>
+  <script>if(scrollY<Math.min(180,innerHeight*.25))document.documentElement.classList.add("at-top");</script>
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -691,6 +769,23 @@ a:hover .link-icon {
   </symbol>
   <symbol id="icon-microsoft" viewBox="0 0 16 16" fill="currentColor">
     <path d="M1.5 1.5h6v6h-6v-6Zm7 0h6v6h-6v-6Zm-7 7h6v6h-6v-6Zm7 0h6v6h-6v-6Z"/>
+  </symbol>
+  <symbol id="icon-molecule" viewBox="0 0 16 16">
+    <g stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+      <line x1="8" y1="8.2" x2="7.2" y2="2.3"/>
+      <line x1="8" y1="8.2" x2="2.6" y2="11.9"/>
+      <line x1="8" y1="8.2" x2="13.4" y2="11.2"/>
+    </g>
+    <circle cx="8" cy="8.2" r="2.65" fill="currentColor"/>
+    <circle cx="7.2" cy="2.3" r="1.9" fill="currentColor"/>
+    <circle cx="2.6" cy="11.9" r="2.05" fill="currentColor"/>
+    <circle cx="13.4" cy="11.2" r="2.15" fill="currentColor"/>
+    <g fill="var(--bg)" opacity="0.62">
+      <circle cx="7.1" cy="7.3" r="0.72"/>
+      <circle cx="6.55" cy="1.7" r="0.5"/>
+      <circle cx="1.95" cy="11.25" r="0.55"/>
+      <circle cx="12.7" cy="10.5" r="0.58"/>
+    </g>
   </symbol>
   <symbol id="icon-valence" viewBox="0 0 16 16" fill="currentColor">
     <circle cx="8" cy="1.8" r="1.05"/><circle cx="10.7" cy="3.35" r="1.05"/><circle cx="13.4" cy="4.9" r="1.05"/>
@@ -754,10 +849,10 @@ a:hover .link-icon {
   <header class="mobile-bar">
     <nav class="mobile-nav" aria-label="Sections">
       <a href="#about">about</a>
-        <a href="#code">code</a>
-        <a href="#publications">publications</a>
         <a href="#experience">experience</a>
+        <a href="#publications">publications</a>
         <a href="#education">education</a>
+        <a href="#code">code</a>
         <a href="#hobbies">hobbies</a>
     </nav>
   </header>
@@ -766,10 +861,10 @@ a:hover .link-icon {
     <aside class="sidebar">
       <nav class="toc" aria-label="Table of contents">
         <a href="#about">about</a>
-        <a href="#code">code</a>
-        <a href="#publications">publications</a>
         <a href="#experience">experience</a>
+        <a href="#publications">publications</a>
         <a href="#education">education</a>
+        <a href="#code">code</a>
         <a href="#hobbies">hobbies</a>
       </nav>
     </aside>
@@ -789,35 +884,79 @@ a:hover .link-icon {
           </div>
         </div>
       </header>
-        <div class="prose"><p>Hi, I&rsquo;m John, a <a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">researcher<svg class="link-icon" aria-hidden="true"><use href="#icon-scholar"/></svg></span></a> and <a href="https://github.com/jla-gardner" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">engineer<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a> with broad machine learning and scientific interests. I work as a Senior Researcher on the <a href="https://www.microsoft.com/en-us/research/project/small-molecules/" target="_blank" rel="noopener noreferrer" class="ext-link">Small Molecules <span class="nowrap">project<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a> at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft Research AI for <span class="nowrap">Science<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a>, where we are trying to accelerate the discovery and synthesis of new small molecules.</p>
-<p>Previously, I interned at <a href="https://www.valencelabs.com" target="_blank" rel="noopener noreferrer" class="ext-link">Valence <span class="nowrap">Labs<svg class="link-icon" aria-hidden="true"><use href="#icon-valence"/></svg></span></a> in London, working on generative modelling for drug discovery. Before that, I was an ML Research Intern in the <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft Research AI for <span class="nowrap">Science<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a> team in Amsterdam, where I investigated multi-fidelity training for machine-learned force fields (MLFFs).</p>
-<p>During my PhD (2021–2026), supervised by <a href="https://www.chem.ox.ac.uk/people/volker-deringer" target="_blank" rel="noopener noreferrer" class="ext-link">Prof. Volker <span class="nowrap">Deringer<svg class="link-icon" aria-hidden="true"><use href="#icon-person"/></svg></span></a> at the University of Oxford, my research focused on using synthetic data to pre-train and train MLFFs, and on distilling atomistic foundation models for targeted domains. I also developed <a href="https://vldgroup.github.io/graph-pes/" target="_blank" rel="noopener noreferrer" class="ext-link">graph-pes</a>, an open-source framework for training MLFFs.</p></div>
+        <div class="prose"><p>Hi! I&rsquo;m John: a <a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">researcher<svg class="link-icon" aria-hidden="true"><use href="#icon-scholar"/></svg></span></a> and <a href="https://github.com/jla-gardner" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">engineer<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a> with broad machine learning and scientific interests. I work as a Senior Researcher on the <a href="https://www.microsoft.com/en-us/research/project/small-molecules/" target="_blank" rel="noopener noreferrer" class="ext-link">Small Molecules <span class="nowrap">project<svg class="link-icon" aria-hidden="true"><use href="#icon-molecule"/></svg></span></a> at <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft Research AI for <span class="nowrap">Science<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a>, where we train <a href="https://doi.org/10.1038/s41586-026-11160-9" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">traditional<svg class="link-icon" aria-hidden="true"><use href="#icon-paper"/></svg></span></a> and <a href="https://arxiv.org/abs/2512.13668" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">LLM<svg class="link-icon" aria-hidden="true"><use href="#icon-paper"/></svg></span></a> models to accelerate the discovery and synthesis of drugs and other molecules.</p></div>
+        <a class="scroll-cue" href="#experience" aria-label="Scroll to experience">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </a>
       </section>
-      <section id="code">
-        <h2>Code<a class="section-anchor" href="#code" aria-label="Link to Code">§</a></h2>
-        <div class="prose"><p>I have extensive experience developing software in Python (PyTorch, NumPy, etc.), Java, and C++. I am a strong proponent of open science, and make the code and data supporting my research freely available on <a href="https://github.com/jla-gardner" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">GitHub<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a>.</p></div>
-        <ul class="package-list">
-          <li class="package-item">
-            <div class="package-header">
-              <span class="package-name"><a href="https://github.com/vldgroup/graph-pes" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">graph-pes<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a></span>
-              <span class="package-docs">(<a href="https://vldgroup.github.io/graph-pes/" target="_blank" rel="noopener noreferrer" class="ext-link">docs</a>)</span>
+      <section id="experience">
+        <h2>Experience<a class="section-anchor" href="#experience" aria-label="Link to Experience">§</a></h2>
+        <ul class="entry-list">
+          <li class="entry">
+            <div class="entry-period">2026–present</div>
+            <div class="entry-body">
+              <div class="entry-header">
+                <span class="entry-org"><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft Research, AI For <span class="nowrap">Science<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a></span>
+                <span class="entry-role"> — Senior Researcher</span>
+              </div>
+              <p class="entry-desc prose">ML and RL to solve chemical synthesis.</p>
             </div>
-            <p class="package-desc prose">A framework for defining, training, and using graph-based models of the potential-energy surface (MLFFs). Features distributed training, a pair-style for <a href="https://www.lammps.org/" target="_blank" rel="noopener noreferrer" class="ext-link">LAMMPS</a>, fine-tuning for <a href="https://vldgroup.github.io/graph-pes/quickstart/fine-tuning.html" target="_blank" rel="noopener noreferrer" class="ext-link">foundation models</a>, and independent re-implementations of architectures including <a href="https://vldgroup.github.io/graph-pes/models/many-body/mace.html" target="_blank" rel="noopener noreferrer" class="ext-link">MACE</a>, <a href="https://vldgroup.github.io/graph-pes/models/many-body/tensornet.html" target="_blank" rel="noopener noreferrer" class="ext-link">TensorNet</a>, <a href="https://vldgroup.github.io/graph-pes/models/many-body/nequip.html" target="_blank" rel="noopener noreferrer" class="ext-link">NequIP</a>, and <a href="https://vldgroup.github.io/graph-pes/models/many-body/painn.html" target="_blank" rel="noopener noreferrer" class="ext-link">PaiNN</a>.</p>
-          </li><li class="package-item">
-            <div class="package-header">
-              <span class="package-name"><a href="https://github.com/jla-gardner/load-atoms" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">load-atoms<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a></span>
-              
+          </li><li class="entry">
+            <div class="entry-period">2025</div>
+            <div class="entry-body">
+              <div class="entry-header">
+                <span class="entry-org"><a href="https://www.valencelabs.com" target="_blank" rel="noopener noreferrer" class="ext-link">Valence <span class="nowrap">Labs<svg class="link-icon" aria-hidden="true"><use href="#icon-valence"/></svg></span></a></span>
+                <span class="entry-role"> — ML Research Intern</span>
+              </div>
+              <p class="entry-desc prose">Generative ML to replace MD.</p>
             </div>
-            <p class="package-desc prose">A package for downloading, inspecting, and manipulating large datasets of atomic structures in a vectorised and efficient manner.</p>
+          </li><li class="entry">
+            <div class="entry-period">2024</div>
+            <div class="entry-body">
+              <div class="entry-header">
+                <span class="entry-org"><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft Research, AI For <span class="nowrap">Science<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a></span>
+                <span class="entry-role"> — ML Research Intern</span>
+              </div>
+              <p class="entry-desc prose">Multi-fidelity training of machine-learned force-fields (MLFFs).</p>
+            </div>
+          </li><li class="entry">
+            <div class="entry-period">2023–2024</div>
+            <div class="entry-body">
+              <div class="entry-header">
+                <span class="entry-org"><a href="https://syvl.earth" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">Syvl.earth<svg class="link-icon" aria-hidden="true"><use href="#icon-earth"/></svg></span></a></span>
+                <span class="entry-role"> — ML Specialist Consultant</span>
+              </div>
+              <p class="entry-desc prose">ML for climate change.</p>
+            </div>
+          </li><li class="entry">
+            <div class="entry-period">2019–2021</div>
+            <div class="entry-body">
+              <div class="entry-header">
+                <span class="entry-org"><a href="https://www.ocadogroup.com" target="_blank" rel="noopener noreferrer" class="ext-link">Ocado <span class="nowrap">Technology<svg class="link-icon" aria-hidden="true"><use href="#icon-ocado"/></svg></span></a></span>
+                <span class="entry-role"> — Software &amp; ML Engineer</span>
+              </div>
+              <p class="entry-desc prose">RL and robotics for optimisation of automated warehouses.</p>
+            </div>
+          </li><li class="entry">
+            <div class="entry-period">2018</div>
+            <div class="entry-body">
+              <div class="entry-header">
+                <span class="entry-org"><a href="https://tpp-uk.com" target="_blank" rel="noopener noreferrer" class="ext-link">The Phoenix <span class="nowrap">Partnership<svg class="link-icon" aria-hidden="true"><use href="#icon-tpp"/></svg></span></a></span>
+                <span class="entry-role"> — ML Summer Intern</span>
+              </div>
+              <p class="entry-desc prose">Early NLP for healthcare.</p>
+            </div>
           </li>
         </ul>
       </section>
       <section id="publications">
         <h2>Publications<a class="section-anchor" href="#publications" aria-label="Link to Publications">§</a></h2>
-        <div class="prose"><p>Selected publications grouped by theme (full list on <a href="https://scholar.google.com/citations?user=797Gg3sAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" class="ext-link">Google <span class="nowrap">Scholar<svg class="link-icon" aria-hidden="true"><use href="#icon-scholar"/></svg></span></a>):</p></div>
+        
         <div class="pub-theme">
           <h3>Retrosynthesis &amp; drug discovery</h3>
-          <p class="pub-theme-desc prose">Work on ensembling models with diverse inductive biases for chemist-aligned retrosynthetic planning.</p>
+          <p class="pub-theme-desc prose">Training retrosynthesis models with super-human planning capabilities.</p>
           <ul class="pub-list">
             <li class="pub-item">
               <div class="pub-title">Chemist-aligned retrosynthesis by ensembling diverse inductive bias models</div>
@@ -830,7 +969,7 @@ a:hover .link-icon {
           </ul>
         </div><div class="pub-theme">
           <h3>Synthetic data</h3>
-          <p class="pub-theme-desc prose">The main thrust of my PhD research: in this trio of papers, I show that (i) synthetic data are useful in atomistic ML, (ii) pre-training on synthetic data leads to more accurate and robust MLFFs, and (iii) synthetic data can be used to distil foundation models for targeted domains in an architecture-agnostic manner.</p>
+          <p class="pub-theme-desc prose">Using synthetic data to distill and accelerate MLFF models.</p>
           <ul class="pub-list">
             <li class="pub-item">
               <div class="pub-title">Distillation of atomistic foundation models across architectures and chemical domains</div>
@@ -857,7 +996,7 @@ a:hover .link-icon {
           </ul>
         </div><div class="pub-theme">
           <h3>Multi-fidelity training</h3>
-          <p class="pub-theme-desc prose">Research undertaken during my internship at Microsoft Research AI for Science. We performed a rigorous set of experiments to understand the mechanisms by which popular multi-fidelity training methods (pre-train/fine-tune and multi-head) improve model performance. Among other findings, we showed that models learn fidelity-specific internal representations: while somewhat transferable to other fidelities, care must be taken to avoid hurting target performance.</p>
+          <p class="pub-theme-desc prose">Understanding the optimal way to train MLFF models on inhomogeneous training data.</p>
           <ul class="pub-list">
             <li class="pub-item">
               <div class="pub-title">Understanding multi-fidelity training of machine-learned force-fields</div>
@@ -870,7 +1009,7 @@ a:hover .link-icon {
           </ul>
         </div><div class="pub-theme">
           <h3>Data &amp; validation for MLFFs</h3>
-          <p class="pub-theme-desc prose">Work showing how critical training data and validation beyond error metrics are for MLFFs, including <a href="https://github.com/autoatml/autoplex" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">autoplex<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a>, an automated framework for creating high-quality datasets via random structure searching.</p>
+          <p class="pub-theme-desc prose">Highlighting the critical importance of training data and extensive validation.</p>
           <ul class="pub-list">
             <li class="pub-item">
               <div class="pub-title">An automated framework for exploring and learning potential-energy surfaces</div>
@@ -897,7 +1036,7 @@ a:hover .link-icon {
           </ul>
         </div><div class="pub-theme">
           <h3>Miscellaneous</h3>
-          <p class="pub-theme-desc prose">Other collaborations spanning scattering data, zero-shot generalisation, coarse-grained modelling, biodiversity mapping, and conjugated polymers.</p>
+          
           <ul class="pub-list">
             <li class="pub-item">
               <div class="pub-title">Autonomous interpretation of atomistic scattering data</div>
@@ -938,66 +1077,6 @@ a:hover .link-icon {
           </ul>
         </div>
       </section>
-      <section id="experience">
-        <h2>Experience<a class="section-anchor" href="#experience" aria-label="Link to Experience">§</a></h2>
-        <ul class="entry-list">
-          <li class="entry">
-            <div class="entry-period">2026–present</div>
-            <div class="entry-body">
-              <div class="entry-header">
-                <span class="entry-org"><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft <span class="nowrap">Research<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a></span>
-                <span class="entry-role"> — Senior Researcher</span>
-              </div>
-              <p class="entry-desc prose">Working on the <a href="https://www.microsoft.com/en-us/research/project/small-molecules/" target="_blank" rel="noopener noreferrer" class="ext-link">Small Molecules <span class="nowrap">project<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a> at Microsoft Research AI for Science.</p>
-            </div>
-          </li><li class="entry">
-            <div class="entry-period">2025</div>
-            <div class="entry-body">
-              <div class="entry-header">
-                <span class="entry-org"><a href="https://www.valencelabs.com" target="_blank" rel="noopener noreferrer" class="ext-link">Valence <span class="nowrap">Labs<svg class="link-icon" aria-hidden="true"><use href="#icon-valence"/></svg></span></a></span>
-                <span class="entry-role"> — ML Research Intern</span>
-              </div>
-              <p class="entry-desc prose">Worked on generative modelling for drug discovery under <a href="https://scholar.google.ca/citations?user=JcC0zYQAAAAJ" target="_blank" rel="noopener noreferrer" class="ext-link">Prudencio <span class="nowrap">Tossou<svg class="link-icon" aria-hidden="true"><use href="#icon-scholar"/></svg></span></a>.</p>
-            </div>
-          </li><li class="entry">
-            <div class="entry-period">2024</div>
-            <div class="entry-body">
-              <div class="entry-header">
-                <span class="entry-org"><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/" target="_blank" rel="noopener noreferrer" class="ext-link">Microsoft <span class="nowrap">Research<svg class="link-icon" aria-hidden="true"><use href="#icon-microsoft"/></svg></span></a></span>
-                <span class="entry-role"> — ML Research Intern</span>
-              </div>
-              <p class="entry-desc prose">Researched multi-fidelity training of MLFFs under <a href="https://www.gncs.me" target="_blank" rel="noopener noreferrer" class="ext-link">Gregor <span class="nowrap">Simm<svg class="link-icon" aria-hidden="true"><use href="#icon-person"/></svg></span></a>.</p>
-            </div>
-          </li><li class="entry">
-            <div class="entry-period">2023–2024</div>
-            <div class="entry-body">
-              <div class="entry-header">
-                <span class="entry-org"><a href="https://syvl.earth" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">Syvl.earth<svg class="link-icon" aria-hidden="true"><use href="#icon-earth"/></svg></span></a></span>
-                <span class="entry-role"> — ML Specialist Consultant</span>
-              </div>
-              <p class="entry-desc prose">Built ML models to develop baseline measurements of farmland health and track changes due to climate change.</p>
-            </div>
-          </li><li class="entry">
-            <div class="entry-period">2019–2021</div>
-            <div class="entry-body">
-              <div class="entry-header">
-                <span class="entry-org"><a href="https://www.ocadogroup.com" target="_blank" rel="noopener noreferrer" class="ext-link">Ocado <span class="nowrap">Technology<svg class="link-icon" aria-hidden="true"><use href="#icon-ocado"/></svg></span></a></span>
-                <span class="entry-role"> — Software &amp; ML Engineer</span>
-              </div>
-              <p class="entry-desc prose">Developed real-time coordination and control systems for robotic swarms, trained computer vision models for autonomous motion planning, and used reinforcement learning to optimise automated warehouse throughput and energy efficiency.</p>
-            </div>
-          </li><li class="entry">
-            <div class="entry-period">2018</div>
-            <div class="entry-body">
-              <div class="entry-header">
-                <span class="entry-org"><a href="https://tpp-uk.com" target="_blank" rel="noopener noreferrer" class="ext-link">The Phoenix <span class="nowrap">Partnership<svg class="link-icon" aria-hidden="true"><use href="#icon-tpp"/></svg></span></a></span>
-                <span class="entry-role"> — ML Summer Intern</span>
-              </div>
-              <p class="entry-desc prose">Developed NLP models to pre-emptively detect ovarian cancer from doctors&rsquo; notes.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
       <section id="education">
         <h2>Education<a class="section-anchor" href="#education" aria-label="Link to Education">§</a></h2>
         <ul class="entry-list">
@@ -1028,7 +1107,7 @@ a:hover .link-icon {
                 <span class="entry-org">MChem in Chemistry</span>
                 <span class="entry-role"> · University of Oxford</span>
               </div>
-              <p class="entry-desc prose">First Class Honours (4th of 180 overall). Part II supervised by <a href="https://www.chem.ox.ac.uk/people/william-barford" target="_blank" rel="noopener noreferrer" class="ext-link">Prof. William <span class="nowrap">Barford<svg class="link-icon" aria-hidden="true"><use href="#icon-person"/></svg></span></a>.</p>
+              <p class="entry-desc prose">First Class Honours (4th of 180 overall).<br>Part II supervised by <a href="https://www.chem.ox.ac.uk/people/william-barford" target="_blank" rel="noopener noreferrer" class="ext-link">Prof. William <span class="nowrap">Barford<svg class="link-icon" aria-hidden="true"><use href="#icon-person"/></svg></span></a>.</p>
               <p class="entry-thesis prose">Thesis: <a href="https://github.com/jla-gardner/jla-gardner/blob/main/MChem-Thesis.pdf" target="_blank" rel="noopener noreferrer" class="ext-link">Using spectroscopy to probe relaxation, decoherence, and localization of photoexcited states in π-conjugated <span class="nowrap">polymers<svg class="link-icon" aria-hidden="true"><use href="#icon-paper"/></svg></span></a></p>
             </div>
           </li>
@@ -1044,9 +1123,28 @@ a:hover .link-icon {
           <li>The Woodward Prize for Chemistry, Jesus College (4×, 2015–2019)</li>
         </ul>
       </section>
+      <section id="code">
+        <h2>Code<a class="section-anchor" href="#code" aria-label="Link to Code">§</a></h2>
+        <div class="prose"><p>I&rsquo;m glad I learned to code before the rise of LLMs and agents. I have extensive professional experience with Python, ML frameworks, and Java; pre-agent open-source projects I wrote from scratch to support my research include:</p></div>
+        <ul class="package-list">
+          <li class="package-item">
+            <div class="package-header">
+              <span class="package-name"><a href="https://github.com/vldgroup/graph-pes" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">graph-pes<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a></span>
+              <span class="package-docs">(<a href="https://vldgroup.github.io/graph-pes/" target="_blank" rel="noopener noreferrer" class="ext-link">docs</a>)</span>
+            </div>
+            <p class="package-desc prose">A framework for defining, training, and using graph-based models of the potential-energy surface (MLFFs).</p>
+          </li><li class="package-item">
+            <div class="package-header">
+              <span class="package-name"><a href="https://github.com/jla-gardner/load-atoms" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">load-atoms<svg class="link-icon" aria-hidden="true"><use href="#icon-github"/></svg></span></a></span>
+              
+            </div>
+            <p class="package-desc prose">A package for downloading, inspecting, and manipulating large datasets of atomic structures in a vectorised and efficient manner.</p>
+          </li>
+        </ul>
+      </section>
       <section id="hobbies">
         <h2>Hobbies<a class="section-anchor" href="#hobbies" aria-label="Link to Hobbies">§</a></h2>
-        <div class="prose"><p>In my spare time, I&rsquo;m a <a href="https://www.goodreads.com/user/show/28262530-john" target="_blank" rel="noopener noreferrer" class="ext-link">voracious <span class="nowrap">reader<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>, particularly of science fiction. Some of my favourite books include <a href="https://en.wikipedia.org/wiki/The_Metamorphosis_of_Prime_Intellect" target="_blank" rel="noopener noreferrer" class="ext-link">The Metamorphosis of Prime <span class="nowrap">Intellect<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://hpmor.com" target="_blank" rel="noopener noreferrer" class="ext-link">Harry Potter and the Methods of <span class="nowrap">Rationality<svg class="link-icon" aria-hidden="true"><use href="#icon-snitch"/></svg></span></a>. I&rsquo;m also partial to mid-1800s literature, such as <a href="https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo" target="_blank" rel="noopener noreferrer" class="ext-link">The Count of Monte <span class="nowrap">Cristo<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://en.wikipedia.org/wiki/Crime_and_Punishment" target="_blank" rel="noopener noreferrer" class="ext-link">Crime and <span class="nowrap">Punishment<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>. Beyond books, I frequent several blogs and forums, including <a href="https://www.lesswrong.com/users/jla-gardner" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">LessWrong<svg class="link-icon" aria-hidden="true"><use href="#icon-lesswrong"/></svg></span></a> and <a href="https://www.gwern.net/" target="_blank" rel="noopener noreferrer" class="ext-link"><span class="nowrap">gwern.net<svg class="link-icon" aria-hidden="true"><use href="#icon-gwern"/></svg></span></a>.</p>
+        <div class="prose"><p>In my spare time, I&rsquo;m a <a href="https://www.goodreads.com/user/show/28262530-john" target="_blank" rel="noopener noreferrer" class="ext-link">voracious <span class="nowrap">reader<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>, particularly of science fiction. Some of my favourite books include <a href="https://en.wikipedia.org/wiki/The_Metamorphosis_of_Prime_Intellect" target="_blank" rel="noopener noreferrer" class="ext-link">The Metamorphosis of Prime <span class="nowrap">Intellect<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://hpmor.com" target="_blank" rel="noopener noreferrer" class="ext-link">Harry Potter and the Methods of <span class="nowrap">Rationality<svg class="link-icon" aria-hidden="true"><use href="#icon-snitch"/></svg></span></a>. I&rsquo;m also partial to mid-1800s literature, such as <a href="https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo" target="_blank" rel="noopener noreferrer" class="ext-link">The Count of Monte <span class="nowrap">Cristo<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a> and <a href="https://en.wikipedia.org/wiki/Crime_and_Punishment" target="_blank" rel="noopener noreferrer" class="ext-link">Crime and <span class="nowrap">Punishment<svg class="link-icon" aria-hidden="true"><use href="#icon-book"/></svg></span></a>.</p>
 <p>When I&rsquo;m not reading or working, I can be found outside running, cycling, swimming, hiking, or bouldering.</p></div>
         <div class="photo-grid">
           <img src="static/bike1.webp" alt="Cycling outdoors" width="512" height="512" loading="lazy" decoding="async"><img src="static/bike2.webp" alt="Cycling on a scenic road" width="512" height="512" loading="lazy" decoding="async"><img src="static/hike.webp" alt="Hiking in the mountains" width="512" height="512" loading="lazy" decoding="async">
@@ -1061,6 +1159,17 @@ a:hover .link-icon {
 
   <script>
 (() => {
+  // Hide navigation while at the top of the landing screen
+  const root = document.documentElement;
+  const syncTopState = () => {
+    const threshold = Math.min(180, window.innerHeight * 0.25);
+    root.classList.toggle("at-top", window.scrollY < threshold);
+  };
+  syncTopState();
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("nav-ready")));
+  window.addEventListener("scroll", syncTopState, { passive: true });
+  window.addEventListener("resize", syncTopState, { passive: true });
+
   // Active section tracking for desktop & mobile nav
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   const navLinks = Array.from(document.querySelectorAll(".toc a, .mobile-nav a"));

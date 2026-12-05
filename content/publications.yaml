@@ -1,12 +1,7 @@
-intro: >-
-  Selected publications grouped by theme (full list on
-  [Google Scholar](https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en)):
-
 themes:
   - title: Retrosynthesis & drug discovery
     description: >-
-      Work on ensembling models with diverse inductive biases for
-      chemist-aligned retrosynthetic planning.
+      Training retrosynthesis models with super-human planning capabilities.
     papers:
       - title: Chemist-aligned retrosynthesis by ensembling diverse inductive bias models
         authors: K. Maziarz, G. Liu, F. Pultar, J. Gardner, T. Gensch, J. Hélie, et al.
@@ -20,11 +15,7 @@ themes:
 
   - title: Synthetic data
     description: >-
-      The main thrust of my PhD research: in this trio of papers, I show that
-      (i) synthetic data are useful in atomistic ML, (ii) pre-training on
-      synthetic data leads to more accurate and robust MLFFs, and (iii)
-      synthetic data can be used to distil foundation models for targeted
-      domains in an architecture-agnostic manner.
+      Using synthetic data to distill and accelerate MLFF models.
     papers:
       - title: Distillation of atomistic foundation models across architectures and chemical domains
         authors: >-
@@ -61,13 +52,8 @@ themes:
 
   - title: Multi-fidelity training
     description: >-
-      Research undertaken during my internship at Microsoft Research AI for
-      Science. We performed a rigorous set of experiments to understand the
-      mechanisms by which popular multi-fidelity training methods
-      (pre-train/fine-tune and multi-head) improve model performance. Among
-      other findings, we showed that models learn fidelity-specific internal
-      representations: while somewhat transferable to other fidelities, care
-      must be taken to avoid hurting target performance.
+      Understanding the optimal way to train MLFF models on inhomogeneous
+      training data.
     papers:
       - title: Understanding multi-fidelity training of machine-learned force-fields
         authors: J. Gardner, H. Schulz, J. Hélie, L. Sun, and G. Simm
@@ -79,10 +65,8 @@ themes:
 
   - title: Data & validation for MLFFs
     description: >-
-      Work showing how critical training data and validation beyond error
-      metrics are for MLFFs, including
-      [autoplex](https://github.com/autoatml/autoplex), an automated framework
-      for creating high-quality datasets via random structure searching.
+      Highlighting the critical importance of training data and extensive
+      validation.
     papers:
       - title: An automated framework for exploring and learning potential-energy surfaces
         authors: >-
@@ -115,9 +99,6 @@ themes:
             url: https://github.com/MorrowChem/how-to-validate-potentials
 
   - title: Miscellaneous
-    description: >-
-      Other collaborations spanning scattering data, zero-shot generalisation,
-      coarse-grained modelling, biodiversity mapping, and conjugated polymers.
     papers:
       - title: Autonomous interpretation of atomistic scattering data
         authors: A. S. Anker, J. Gardner, L. A. M. Rosset, A. L. Goodwin, and V. Deringer

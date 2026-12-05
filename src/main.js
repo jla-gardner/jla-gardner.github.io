@@ -1,4 +1,15 @@
 (() => {
+  // Hide navigation while at the top of the landing screen
+  const root = document.documentElement;
+  const syncTopState = () => {
+    const threshold = Math.min(180, window.innerHeight * 0.25);
+    root.classList.toggle("at-top", window.scrollY < threshold);
+  };
+  syncTopState();
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("nav-ready")));
+  window.addEventListener("scroll", syncTopState, { passive: true });
+  window.addEventListener("resize", syncTopState, { passive: true });
+
   // Active section tracking for desktop & mobile nav
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   const navLinks = Array.from(document.querySelectorAll(".toc a, .mobile-nav a"));

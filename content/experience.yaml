@@ -1,51 +1,36 @@
 roles:
-  - organisation: Microsoft Research
+  - organisation: Microsoft Research, AI For Science
     url: https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/
     period: 2026–present
     title: Senior Researcher
-    description: >-
-      Working on the
-      [Small Molecules project](https://www.microsoft.com/en-us/research/project/small-molecules/)
-      at Microsoft Research AI for Science.
+    description: ML and RL to solve chemical synthesis.
 
   - organisation: Valence Labs
     url: https://www.valencelabs.com
     period: "2025"
     title: ML Research Intern
-    description: >-
-      Worked on generative modelling for drug discovery under
-      [Prudencio Tossou](https://scholar.google.ca/citations?user=JcC0zYQAAAAJ).
+    description: Generative ML to replace MD.
 
-  - organisation: Microsoft Research
+  - organisation: Microsoft Research, AI For Science
     url: https://www.microsoft.com/en-us/research/lab/microsoft-research-ai-for-science/
     period: "2024"
     title: ML Research Intern
-    description: >-
-      Researched multi-fidelity training of MLFFs under
-      [Gregor Simm](https://www.gncs.me).
+    description: Multi-fidelity training of machine-learned force-fields (MLFFs).
 
   - organisation: Syvl.earth
     url: https://syvl.earth
     period: 2023–2024
     title: ML Specialist Consultant
-    description: >-
-      Built ML models to develop baseline measurements of farmland health and
-      track changes due to climate change.
+    description: ML for climate change.
 
   - organisation: Ocado Technology
     url: https://www.ocadogroup.com
     period: 2019–2021
     title: Software & ML Engineer
-    description: >-
-      Developed real-time coordination and control systems for robotic swarms,
-      trained computer vision models for autonomous motion planning, and used
-      reinforcement learning to optimise automated warehouse throughput and
-      energy efficiency.
+    description: RL and robotics for optimisation of automated warehouses.
 
   - organisation: The Phoenix Partnership
     url: https://tpp-uk.com
     period: "2018"
     title: ML Summer Intern
-    description: >-
-      Developed NLP models to pre-emptively detect ovarian cancer from doctors'
-      notes.
+    description: Early NLP for healthcare.
