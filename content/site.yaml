@@ -1,0 +1,39 @@
+name: John Gardner
+role: Senior Researcher · Microsoft Research AI for Science
+description: >-
+  John Gardner — Senior Researcher at Microsoft Research AI for Science working
+  on machine learning for chemistry, small molecules, and atomistic modelling.
+url: https://jla-gardner.github.io
+avatar:
+  src: static/me.webp
+  alt: Portrait of John Gardner
+  width: 360
+  height: 360
+
+socials:
+  - label: Scholar
+    url: https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en
+    icon: scholar
+  - label: GitHub
+    url: https://github.com/jla-gardner
+    icon: github
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/john-la-gardner/
+    icon: linkedin
+  - label: X
+    url: https://x.com/jla_gardner
+    icon: x
+
+hobbies_gallery:
+  - src: static/bike1.webp
+    alt: Cycling outdoors
+    width: 512
+    height: 512
+  - src: static/bike2.webp
+    alt: Cycling on a scenic road
+    width: 512
+    height: 512
+  - src: static/hike.webp
+    alt: Hiking in the mountains
+    width: 512
+    height: 512

@@ -1,0 +1,26 @@
+intro: >-
+  I have extensive experience developing software in Python (PyTorch, NumPy,
+  etc.), Java, and C++. I am a strong proponent of open science, and make the
+  code and data supporting my research freely available on
+  [GitHub](https://github.com/jla-gardner).
+
+packages:
+  - name: graph-pes
+    url: https://github.com/vldgroup/graph-pes
+    docs: https://vldgroup.github.io/graph-pes/
+    description: >-
+      A framework for defining, training, and using graph-based models of the
+      potential-energy surface (MLFFs). Features distributed training, a
+      pair-style for [LAMMPS](https://www.lammps.org/), fine-tuning for
+      [foundation models](https://vldgroup.github.io/graph-pes/quickstart/fine-tuning.html),
+      and independent re-implementations of architectures including
+      [MACE](https://vldgroup.github.io/graph-pes/models/many-body/mace.html),
+      [TensorNet](https://vldgroup.github.io/graph-pes/models/many-body/tensornet.html),
+      [NequIP](https://vldgroup.github.io/graph-pes/models/many-body/nequip.html),
+      and [PaiNN](https://vldgroup.github.io/graph-pes/models/many-body/painn.html).
+
+  - name: load-atoms
+    url: https://github.com/jla-gardner/load-atoms
+    description: >-
+      A package for downloading, inspecting, and manipulating large datasets of
+      atomic structures in a vectorised and efficient manner.

@@ -1,0 +1,160 @@
+intro: >-
+  Selected publications grouped by theme (full list on
+  [Google Scholar](https://scholar.google.com/citations?user=797Gg3sAAAAJ&hl=en)):
+
+themes:
+  - title: Retrosynthesis & drug discovery
+    description: >-
+      Work on ensembling models with diverse inductive biases for
+      chemist-aligned retrosynthetic planning.
+    papers:
+      - title: Chemist-aligned retrosynthesis by ensembling diverse inductive bias models
+        authors: K. Maziarz, G. Liu, F. Pultar, J. Gardner, T. Gensch, J. Hélie, et al.
+        venue: Nature
+        year: 2026
+        links:
+          - label: Paper
+            url: https://doi.org/10.1038/s41586-026-11160-9
+          - label: Code
+            url: https://github.com/microsoft/retrochimera
+
+  - title: Synthetic data
+    description: >-
+      The main thrust of my PhD research: in this trio of papers, I show that
+      (i) synthetic data are useful in atomistic ML, (ii) pre-training on
+      synthetic data leads to more accurate and robust MLFFs, and (iii)
+      synthetic data can be used to distil foundation models for targeted
+      domains in an architecture-agnostic manner.
+    papers:
+      - title: Distillation of atomistic foundation models across architectures and chemical domains
+        authors: >-
+          J. Gardner, D. Thomas du Toit, C. Ben Mahmoud, Z. Faure Beaulieu,
+          V. Juraskova, L.-B. Paşca, L. Rosset, F. Duarte, F. Martelli,
+          C. Pickard, and V. Deringer
+        venue: arXiv
+        year: 2025
+        links:
+          - label: Pre-print
+            url: https://arxiv.org/abs/2506.10956
+          - label: Code
+            url: https://github.com/jla-gardner/augment-atoms
+
+      - title: Synthetic pre-training for neural-network interatomic potentials
+        authors: J. Gardner, K. Baker, and V. Deringer
+        venue: "Machine Learning: Science and Technology"
+        year: 2024
+        links:
+          - label: Paper
+            url: https://iopscience.iop.org/article/10.1088/2632-2153/ad1626
+          - label: Code
+            url: https://github.com/jla-gardner/nnp-pre-training
+
+      - title: Synthetic data enable experiments in atomistic machine learning
+        authors: J. Gardner, Z. Faure Beaulieu, and V. Deringer
+        venue: Digital Discovery
+        year: 2023
+        links:
+          - label: Paper
+            url: https://pubs.rsc.org/en/content/articlelanding/2023/dd/d2dd00137c
+          - label: Code
+            url: https://github.com/jla-gardner/synthetic-fine-tuning-experiments
+
+  - title: Multi-fidelity training
+    description: >-
+      Research undertaken during my internship at Microsoft Research AI for
+      Science. We performed a rigorous set of experiments to understand the
+      mechanisms by which popular multi-fidelity training methods
+      (pre-train/fine-tune and multi-head) improve model performance. Among
+      other findings, we showed that models learn fidelity-specific internal
+      representations: while somewhat transferable to other fidelities, care
+      must be taken to avoid hurting target performance.
+    papers:
+      - title: Understanding multi-fidelity training of machine-learned force-fields
+        authors: J. Gardner, H. Schulz, J. Hélie, L. Sun, and G. Simm
+        venue: "Machine Learning: Science and Technology"
+        year: 2026
+        links:
+          - label: Paper
+            url: https://iopscience.iop.org/article/10.1088/2632-2153/ae8e2e
+
+  - title: Data & validation for MLFFs
+    description: >-
+      Work showing how critical training data and validation beyond error
+      metrics are for MLFFs, including
+      [autoplex](https://github.com/autoatml/autoplex), an automated framework
+      for creating high-quality datasets via random structure searching.
+    papers:
+      - title: An automated framework for exploring and learning potential-energy surfaces
+        authors: >-
+          Y. Liu, J. Morrow, C. Ertural, N. Fragapane, J. Gardner, A. Naik,
+          Y. Zhou, J. George, and V. Deringer
+        venue: Nature Communications
+        year: 2025
+        links:
+          - label: Paper
+            url: https://www.nature.com/articles/s41467-025-62510-6
+          - label: Code
+            url: https://github.com/autoatml/autoplex
+
+      - title: Data as the next challenge in atomistic machine learning
+        authors: C. Ben Mahmoud, J. Gardner, and V. Deringer
+        venue: Nature Computational Science
+        year: 2024
+        links:
+          - label: Paper
+            url: https://www.nature.com/articles/s43588-024-00636-1
+
+      - title: How to validate machine-learned interatomic potentials
+        authors: J. Morrow, J. Gardner, and V. Deringer
+        venue: Journal of Chemical Physics
+        year: 2023
+        links:
+          - label: Paper
+            url: https://doi.org/10.1063/5.0139611
+          - label: Code
+            url: https://github.com/MorrowChem/how-to-validate-potentials
+
+  - title: Miscellaneous
+    description: >-
+      Other collaborations spanning scattering data, zero-shot generalisation,
+      coarse-grained modelling, biodiversity mapping, and conjugated polymers.
+    papers:
+      - title: Autonomous interpretation of atomistic scattering data
+        authors: A. S. Anker, J. Gardner, L. A. M. Rosset, A. L. Goodwin, and V. Deringer
+        venue: arXiv
+        year: 2025
+        links:
+          - label: Pre-print
+            url: https://arxiv.org/abs/2510.05938
+
+      - title: Assessing zero-shot generalisation behaviour in graph-neural-network interatomic potentials
+        authors: C. Ben Mahmoud, Z. El-Machachi, K. A. Gierczak, J. Gardner, and V. Deringer
+        venue: Digital Discovery
+        year: 2025
+        links:
+          - label: Paper
+            url: https://pubs.rsc.org/en/content/articlelanding/2025/dd/d5dd00103j
+
+      - title: "Release the HOGS: An unsupervised marker extraction, classification and georeferencing approach for biodiversity data"
+        authors: H. Ravenscroft, J. Gardner, U. Perktas, and E. E. Saupe
+        venue: Methods in Ecology and Evolution
+        year: 2025
+        links:
+          - label: Paper
+            url: https://doi.org/10.1111/2041-210x.70166
+
+      - title: Coarse-grained versus fully atomistic machine learning for zeolitic imidazolate frameworks
+        authors: Z. Faure Beaulieu, T. Nicholas, J. Gardner, A. Goodwin, and V. Deringer
+        venue: Chemical Communications
+        year: 2023
+        links:
+          - label: Paper
+            url: https://pubs.rsc.org/en/content/articlelanding/2023/CC/d3cc02265j
+
+      - title: Using spectroscopy to probe relaxation, decoherence, and localization of photoexcited states in π-conjugated polymers
+        authors: W. Barford, J. Gardner, and J. R. Mannouch
+        venue: Faraday Discussions
+        year: 2020
+        links:
+          - label: Paper
+            url: https://pubs.rsc.org/en/content/articlehtml/2020/fd/c9fd00054b

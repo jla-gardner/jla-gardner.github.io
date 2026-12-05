@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site_name }}</title>
+  <meta name="description" content="{{ site_description }}">
+  <meta property="og:title" content="{{ site_name }}">
+  <meta property="og:description" content="{{ site_description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site_url }}">
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+{{ inline_css }}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  {{ svg_sprite }}
+
+  <header class="mobile-bar">
+    <nav class="mobile-nav" aria-label="Sections">
+      {{ nav_links }}
+    </nav>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar">
+      <nav class="toc" aria-label="Table of contents">
+        {{ nav_links }}
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      {{ sections_html }}
+      <footer class="site-footer">
+        <span>{{ site_name }}</span>
+        <span>Updated {{ updated_date }}</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+{{ inline_js }}
+  </script>
+</body>
+</html>
